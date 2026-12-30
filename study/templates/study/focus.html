@@ -1,0 +1,39 @@
+{% extends 'study/base.html' %}{% load i18n ui static %}
+{% block title %}{% translate 'Focus timer' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <h1><span class="mark">{% translate 'Focus timer' %}</span></h1>
+  <p>{% blocktranslate %}Work in focused blocks with short breaks. You have studied {{ today }} minutes today.{% endblocktranslate %}</p>
+</div><button id="focus-mode" class="btn-ghost" type="button" data-on="{% translate 'Exit focus mode' %}" data-off="{% translate 'Focus mode' %}">{% translate 'Focus mode' %}</button></div>
+
+<div class="grid-2">
+  <section class="panel timer"
+           data-l-work="{% translate 'Study block' %}" data-l-break="{% translate 'Break' %}"
+           data-l-work-done="{% translate 'Block complete! Pick a course below and save it.' %}"
+           data-l-break-done="{% translate 'Break is over. Start another block when you are ready.' %}">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="progress" id="ring-progress" cx="60" cy="60" r="52"/></svg>
+      <div class="readout"><div id="clock" aria-live="off">25:00</div><div id="phase">{% translate 'Study block' %}</div></div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button id="start" type="button">{% translate 'Start' %}</button>
+      <button id="pause" type="button" class="btn-ghost">{% translate 'Pause' %}</button>
+      <button id="reset" type="button" class="btn-ghost">{% translate 'Reset' %}</button>
+      <button id="break-start" type="button" class="btn-soft">{% translate 'Take a break' %}</button>
+    </div>
+    <div class="timer-set">
+      <label for="work">{% translate 'Study minutes' %}<input id="work" type="number" min="1" max="60" value="25"></label>
+      <label for="break">{% translate 'Break minutes' %}<input id="break" type="number" min="1" max="30" value="5"></label>
+    </div>
+    <p id="timer-status" role="status" class="muted">{% translate 'Breaks are not counted as study time.' %}</p>
+  </section>
+
+  <section class="panel log-panel">
+    <div class="panel-head"><h2>{% translate 'Save study time' %}</h2></div>
+    {% if not form.fields.goal.queryset.exists %}<div class="notice">{% translate 'You have no goals yet, so the goal list is empty. You can still save your time.' %} <a href="{% url 'planner' %}">{% translate 'Add a goal' %}</a></div>{% endif %}
+    <form method="post" id="log-form" class="form">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="source" id="source" value="manual"><button id="save-log">{% translate 'Save study log' %}</button></form>
+    <p class="muted" style="margin-top:14px">{% translate 'When a block finishes its minutes are filled in for you. You can also log time you studied elsewhere.' %}</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'study/timer.js' %}" defer></script>{% endblock %}

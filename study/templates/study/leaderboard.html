@@ -1,0 +1,44 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Leaderboard' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <h1><span class="mark">{% translate 'Leaderboard' %}</span></h1>
+  <p>{% translate 'Ranked by minutes logged with the focus timer or by hand. Students can hide themselves in their profile.' %}</p>
+</div>
+<div class="row">
+  <nav class="segmented" aria-label="{% translate 'Period' %}">
+    <a href="?period=week&scope={{ scope }}" aria-current="{% if period == 'week' %}true{% else %}false{% endif %}">{% translate '7 days' %}</a>
+    <a href="?period=month&scope={{ scope }}" aria-current="{% if period == 'month' %}true{% else %}false{% endif %}">{% translate '30 days' %}</a>
+    <a href="?period=all&scope={{ scope }}" aria-current="{% if period == 'all' %}true{% else %}false{% endif %}">{% translate 'All time' %}</a>
+  </nav>
+  <nav class="segmented" aria-label="{% translate 'Who' %}">
+    <a href="?period={{ period }}&scope=all" aria-current="{% if scope == 'all' %}true{% else %}false{% endif %}">{% translate 'Everyone' %}</a>
+    <a href="?period={{ period }}&scope=groups" aria-current="{% if scope == 'groups' %}true{% else %}false{% endif %}">{% translate 'My groups' %}</a>
+  </nav>
+</div></div>
+
+{% if not visible %}<div class="notice">{% translate 'You are hidden from the leaderboard.' %} <a href="{% url 'profile' %}">{% translate 'Change in profile' %}</a></div>{% endif %}
+
+{% if rows %}
+<div class="podium">
+  {% for r in podium %}<div class="place {% if forloop.first %}first{% endif %}" style="{% if forloop.counter == 2 %}order:-1{% endif %}">
+    <span class="medal">{{ r.rank }}</span>
+    <span class="avatar lg" style="--h: {{ r.username|hue }}">{{ r.username|initial }}</span>
+    <b>{{ r.username }}</b><strong>{{ r.total }} <small>{% translate 'min' %}</small></strong>
+  </div>{% endfor %}
+</div>
+
+<section class="panel">
+  <table class="ranks">
+    <thead><tr><th>#</th><th>{% translate 'Student' %}</th><th class="hide-sm">{% translate 'Logs' %}</th><th class="hide-sm">{% translate 'Badges' %}</th><th>{% translate 'Minutes' %}</th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr {% if r.pk == user.pk %}class="me"{% endif %}><td class="num">{{ r.rank }}</td>
+        <td><div class="row"><span class="avatar" style="--h: {{ r.username|hue }}">{{ r.username|initial }}</span>{{ r.username }}{% if r.pk == user.pk %} <small>({% translate 'you' %})</small>{% endif %}</div></td>
+        <td class="hide-sm">{{ r.logs }}</td><td class="hide-sm">{{ r.badge_total }}</td><td><strong>{{ r.total }}</strong></td></tr>
+    {% endfor %}</tbody>
+  </table>
+</section>
+{% else %}
+<section class="panel"><h2>{% translate 'No study time logged for this period' %}</h2><p class="muted">{% translate 'Finish a focus block to put your name on the board.' %}</p><a class="btn" href="{% url 'focus' %}">{% translate 'Start focusing' %}</a></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'study/_auth.html' %}{% load i18n %}
+{% block title %}{% translate 'Log in' %}{% endblock %}
+{% block card %}
+<h2>{% translate 'Welcome back' %}</h2>
+<p class="muted">{% translate 'Log in to see your groups, sessions and goals.' %}</p>
+<form method="post" class="form">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="notice error">{% translate 'Your username and password did not match. Try again.' %}</div>{% endif %}
+  <p><label for="id_username">{% translate 'Username' %}</label>{{ form.username }}</p>
+  <p><label for="id_password">{% translate 'Password' %}</label>{{ form.password }}</p>
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button style="width:100%">{% translate 'Log in' %}</button>
+</form>
+<p style="margin-top:18px">{% translate 'New here?' %} <a href="{% url 'register' %}">{% translate 'Create an account' %}</a></p>
+{% endblock %}

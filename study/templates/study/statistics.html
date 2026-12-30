@@ -1,0 +1,41 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Statistics & badges' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1><span class="mark">{% translate 'Statistics & badges' %}</span></h1></div>
+  <a class="btn btn-ghost" href="{% url 'leaderboard' %}">{% icon 'trophy' %}{% translate 'Leaderboard' %}</a></div>
+
+<div class="stats">
+  <div><strong>{{ weekly }}</strong><span>{% translate 'minutes in the last 7 days' %}</span></div>
+  <div><strong>{{ monthly }}</strong><span>{% translate 'minutes in the last 30 days' %}</span></div>
+  <div><strong>{{ tasks_done }}</strong><span>{% translate 'group tasks completed' %}</span></div>
+</div>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Last 14 days' %}</h2></div>
+    <div class="bars" role="img" aria-label="{% translate 'Minutes studied per day' %}">{% for d in days %}<div class="{% if not d.minutes %}zero{% endif %}" style="--p: {{ d.percent }}%" title="{{ d.day|date:'j M' }}: {{ d.minutes }} min"></div>{% endfor %}</div>
+    <div class="bars-labels">{% for d in days %}<span>{{ d.day|date:"j" }}</span>{% endfor %}</div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'By course' %}</h2></div>
+    <ul class="list">{% for c in courses %}
+      <li><div class="grow"><div class="row between"><span><b>{{ c.course__code }}</b> <small>{{ c.course__name }}</small></span><strong>{{ c.total }} {% translate 'min' %}</strong></div><div class="bar blue" style="margin-top:6px"><span style="--p: {{ c.percent }}%"></span></div></div></li>
+    {% empty %}<li class="empty">{% translate 'No study logs yet.' %} <a href="{% url 'focus' %}">{% translate 'Start a focus block' %}</a></li>{% endfor %}</ul>
+  </section>
+</div>
+
+<section class="panel" style="margin-top:18px">
+  <div class="panel-head"><h2>{% translate 'Badges' %}</h2></div>
+  <div class="badges">{% for b in badges %}
+    <div class="badge {% if not b.earned %}locked{% endif %}"><span class="seal">{% if b.earned %}{% icon 'star' %}{% else %}?{% endif %}</span><strong>{% translate b.name %}</strong><small>{% translate b.description %}</small>{% if b.earned %}<small>{% blocktranslate with d=b.earned.earned_at|date:"j M Y" %}Earned {{ d }}{% endblocktranslate %}</small>{% endif %}</div>
+  {% endfor %}</div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <div class="panel-head"><h2>{% translate 'Recent study logs' %}</h2></div>
+  <ul class="list">{% for l in recent %}
+    <li><span class="tag {% if l.source == 'timer' %}blue{% endif %}">{{ l.get_source_display }}</span><div class="grow"><strong>{{ l.minutes }} {% translate 'min' %}</strong> — {{ l.course.code }}{% if l.goal %} <small>({{ l.goal.title }})</small>{% endif %}<br><small>{{ l.created_at|date:"j M Y H:i" }}</small></div>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="delete_log"><input type="hidden" name="id" value="{{ l.pk }}"><button class="btn-danger btn-sm" data-confirm="{% translate 'Delete this study log?' %}">{% translate 'Delete' %}</button></form></li>
+  {% empty %}<li class="empty">{% translate 'Your logged study time will appear here.' %}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

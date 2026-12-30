@@ -1,0 +1,5 @@
+{% load i18n ui %}{% get_current_language as LANG %}<form method="post" action="{% url 'set_language' %}">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if LANG == 'tr' %}<button class="tool" name="language" value="en" lang="en" aria-label="Switch to English">{% icon 'globe' %}EN</button>
+  {% else %}<button class="tool" name="language" value="tr" lang="tr" aria-label="Türkçe'ye geç">{% icon 'globe' %}TR</button>{% endif %}
+</form>

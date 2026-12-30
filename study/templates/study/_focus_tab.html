@@ -1,0 +1,31 @@
+{% load i18n ui %}<div class="grid-2">
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Focus together' %}</h2></div>
+    {% if focus_active %}
+      <div class="rank-me" style="background:var(--accent-soft);color:var(--ink)">
+        <span class="tag marker">{% translate 'Live' %}</span>
+        <div class="grow"><strong>{{ focus_active.get_kind_display }}</strong><br><small>{{ focus_active.course.code }} — {{ focus_active.work_minutes }}/{{ focus_active.break_minutes }} {% translate 'min' %} — {% blocktranslate with name=focus_active.created_by.username %}started by {{ name }}{% endblocktranslate %}</small></div>
+        <form method="post" action="{% url 'focus_start' %}">{% csrf_token %}{% if group %}<input type="hidden" name="group" value="{{ group.pk }}">{% else %}<input type="hidden" name="partnership" value="{{ p.pk }}">{% endif %}<button>{% icon 'timer' %}{% translate 'Join' %}</button></form>
+      </div>
+    {% else %}
+      <form method="post" action="{% url 'focus_start' %}" class="form">{% csrf_token %}
+        {% if group %}<input type="hidden" name="group" value="{{ group.pk }}">{% else %}<input type="hidden" name="partnership" value="{{ p.pk }}">{% endif %}
+        <div class="kind-choices">{{ focus_form.kind }}</div>
+        <div class="form-grid">
+          <p><label for="focus_course">{% translate 'Course' %}</label>{{ focus_form.course }}</p>
+          <p><label for="focus_work_minutes">{% translate 'Study minutes' %}</label>{{ focus_form.work_minutes }}</p>
+          <p><label for="focus_break_minutes">{% translate 'Break minutes' %}</label>{{ focus_form.break_minutes }}</p>
+        </div>
+        <button>{% icon 'timer' %}{% translate 'Start focus session' %}</button>
+      </form>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'How it works' %}</h2></div>
+    <ul class="list">
+      <li><span class="tag blue">{% translate 'Together' %}</span><span class="grow">{% if group %}{% translate 'Group study: everyone follows one shared timer. When someone starts or pauses it, it changes for everyone.' %}{% else %}{% translate 'Partner study: you both follow one shared timer. When one of you starts or pauses it, it changes for both.' %}{% endif %}</span></li>
+      <li><span class="tag">{% translate 'Own timers' %}</span><span class="grow">{% translate 'Problem solving and quiet study: everyone is in the same session but runs their own timer, at their own pace. You can still see how the others are doing.' %}</span></li>
+      <li><span class="tag mint">{% translate 'Saved' %}</span><span class="grow">{% translate 'Every finished block is added to each person’s statistics and the leaderboard. Leaving early still counts the minutes you studied.' %}</span></li>
+    </ul>
+  </section>
+</div>

@@ -1,0 +1,74 @@
+{% load static i18n ui %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}SmartStudy{% endblock %} · SmartStudy</title>
+  <script>
+    /* Apply the saved theme before the page paints (no flash). */
+    (function () {
+      var t = 'light';
+      try { t = localStorage.getItem('ss-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="icon" href="{% static 'study/favicon-32.png' %}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{% static 'study/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'study/style.css' %}">
+</head>
+<body>
+{% block body %}
+{% with n=request.resolver_match.url_name %}
+<div class="layout">
+  <div class="topbar">
+    <button class="icon-btn" type="button" data-nav-toggle aria-label="{% translate 'Open menu' %}">{% icon 'menu' %}</button>
+    <a class="brand" href="{% url 'dashboard' %}"><img class="brand-logo" src="{% static 'study/logo-96.png' %}" alt="" width="34" height="34"><span class="brand-name">SmartStudy</span></a>
+    <a class="icon-btn bell-btn" href="{% url 'notifications' %}" aria-label="{% translate 'Notifications' %}">{% icon 'bell' %}<span class="count" data-unread {% if not unread_count %}hidden{% endif %}>{{ unread_count }}</span></a>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><img class="brand-logo" src="{% static 'study/logo-96.png' %}" alt="" width="34" height="34"><span class="brand-name">SmartStudy</span></a>
+    <nav class="nav" aria-label="{% translate 'Main menu' %}">
+      <a href="{% url 'dashboard' %}" {% if n == 'dashboard' %}aria-current="page"{% endif %}>{% icon 'home' %}{% translate 'Dashboard' %}</a>
+      <a href="{% url 'notifications' %}" {% if n == 'notifications' %}aria-current="page"{% endif %}>{% icon 'bell' %}{% translate 'Notifications' %}<span class="count" data-unread {% if not unread_count %}hidden{% endif %}>{{ unread_count }}</span></a>
+      <span class="nav-group">{% translate 'Together' %}</span>
+      <a href="{% url 'partners' %}" {% if n == 'partners' %}aria-current="page"{% endif %}>{% icon 'users' %}{% translate 'Find partners' %}</a>
+      <a href="{% url 'requests' %}" {% if n == 'requests' %}aria-current="page"{% endif %}>{% icon 'inbox' %}{% translate 'Requests & invites' %}</a>
+      <a href="{% url 'groups' %}" {% if n == 'groups' or n == 'room' %}aria-current="page"{% endif %}>{% icon 'groups' %}{% translate 'Study groups' %}</a>
+      <a href="{% url 'leaderboard' %}" {% if n == 'leaderboard' %}aria-current="page"{% endif %}>{% icon 'trophy' %}{% translate 'Leaderboard' %}</a>
+      <span class="nav-group">{% translate 'On my own' %}</span>
+      <a href="{% url 'focus' %}" {% if n == 'focus' %}aria-current="page"{% endif %}>{% icon 'timer' %}{% translate 'Focus timer' %}</a>
+      <a href="{% url 'planner' %}" {% if n == 'planner' %}aria-current="page"{% endif %}>{% icon 'calendar' %}{% translate 'Calendar & goals' %}</a>
+      <a href="{% url 'statistics' %}" {% if n == 'statistics' %}aria-current="page"{% endif %}>{% icon 'chart' %}{% translate 'Statistics & badges' %}</a>
+      <a href="{% url 'profile' %}" {% if n == 'profile' %}aria-current="page"{% endif %}>{% icon 'user' %}{% translate 'Profile & availability' %}</a>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% icon 'shield' %}{% translate 'Admin panel' %}</a>{% endif %}
+    </nav>
+    <div class="side-foot">
+      <div class="side-user">
+        <span class="avatar" style="--h: {{ user.username|hue }}">{{ user.username|initial }}</span>
+        <div class="grow">{{ user.username }}<small>{{ user.profile.department|default:_('Student') }}</small></div>
+      </div>
+      <div class="side-tools">
+        <button class="tool" type="button" data-theme-toggle aria-label="{% translate 'Switch light or dark theme' %}">{% icon 'moon' %}<span data-theme-label>{% translate 'Theme' %}</span></button>
+        {% include 'study/_language.html' %}
+      </div>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="tool" style="width:100%">{% icon 'logout' %}{% translate 'Log out' %}</button></form>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    {% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+    <footer class="footer">SmartStudy — {% translate 'study smarter, together.' %}</footer>
+  </main>
+</div>
+<div class="toasts" aria-live="polite" data-toasts
+     data-feed="{% url 'notifications_feed' %}" data-notifications="{% url 'notifications' %}" data-open-label="{% translate 'Open' %}"></div>
+{% endwith %}
+{% endblock %}
+<script src="{% static 'study/app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

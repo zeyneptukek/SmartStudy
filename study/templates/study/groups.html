@@ -1,0 +1,38 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Study groups' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <h1><span class="mark">{% translate 'Study groups' %}</span></h1>
+  <p>{% translate 'Join a group for one of your courses or start your own. Each group gets a room with chat, polls, sessions, focus together, tasks and resources.' %}</p>
+</div></div>
+
+<div class="grid-2" style="margin-bottom:18px">
+  <form method="get" class="inline-form" role="search">
+    <label class="sr-only" for="q">{% translate 'Search groups' %}</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="{% translate 'Search by group, course name or code' %}">
+    <button class="btn-ghost">{% translate 'Search' %}</button>
+  </form>
+  <details class="add" style="margin:0"><summary>{% translate 'Start a new group' %}</summary>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="create">{{ form.as_p }}<button>{% translate 'Create group' %}</button></form>
+  </details>
+</div>
+
+<div class="grid">
+{% for g in groups %}
+  <article class="panel">
+    <div class="row between"><span class="tag blue code">{{ g.course.code }}</span>{% if g.pk in mine %}<span class="tag mint">{% icon 'check' %}{% translate 'Member' %}</span>{% endif %}</div>
+    <h2 style="margin:12px 0 4px">{{ g.name }}</h2>
+    <small>{{ g.course.name }}</small>
+    {% if g.description %}<p style="margin-top:10px">{{ g.description|truncatechars:140 }}</p>{% endif %}
+    <div class="row between" style="margin-top:14px">
+      <div class="grow"><small>{% blocktranslate with n=g.member_count c=g.capacity %}{{ n }} of {{ c }} places taken{% endblocktranslate %}</small>
+        <div class="bar blue" style="margin-top:6px;max-width:180px"><span style="--p: {% widthratio g.member_count g.capacity 100 %}%"></span></div></div>
+      {% if g.pk in mine %}<a class="btn" href="{% url 'room' g.pk %}">{% translate 'Open room' %}</a>
+      {% else %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="join"><input type="hidden" name="id" value="{{ g.pk }}"><button {% if g.member_count >= g.capacity %}disabled{% endif %}>{% if g.member_count >= g.capacity %}{% translate 'Full' %}{% else %}{% translate 'Join' %}{% endif %}</button></form>{% endif %}
+    </div>
+  </article>
+{% empty %}
+  <section class="panel"><h2>{% translate 'No groups found' %}</h2><p class="muted">{% translate 'Try another search or start the first group for your course.' %}</p></section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Profile & availability' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <h1><span class="mark">{% translate 'Profile & availability' %}</span></h1>
+  <p>{% translate 'Your courses and free hours decide who appears in your partner suggestions. Other students never see your email or exact time slots.' %}</p>
+</div></div>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Weekly free hours' %}</h2><span class="tag mint">{% blocktranslate count n=slot_count %}{{ n }} hour selected{% plural %}{{ n }} hours selected{% endblocktranslate %}</span></div>
+    <p class="muted">{% translate 'Click a cell to mark the hour as free; click again to clear it.' %}</p>
+    <div class="slots">
+      <table>
+        <thead><tr><th></th>{% for d, label in days %}<th scope="col">{{ label|slice:":3" }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in grid %}
+          <tr><th scope="row">{{ row.label|slice:":5" }}</th>
+          {% for c in row.cells %}<td><form method="post">{% csrf_token %}
+            {% if c.slot %}<input type="hidden" name="action" value="remove"><input type="hidden" name="id" value="{{ c.slot }}"><button class="on" title="{% translate 'Free — click to clear' %}"><span class="sr-only">{% translate 'Clear' %}</span></button>
+            {% else %}<input type="hidden" name="action" value="slot"><input type="hidden" name="day" value="{{ c.day }}"><input type="hidden" name="hour" value="{{ row.hour }}"><button title="{% translate 'Mark as free' %}"><span class="sr-only">{% translate 'Mark as free' %}</span></button>{% endif %}
+          </form></td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Study profile' %}</h2></div>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="profile">
+      {{ form.as_p }}
+      <button>{% translate 'Save profile' %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

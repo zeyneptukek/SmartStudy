@@ -1,0 +1,218 @@
+{% extends 'study/base.html' %}{% load i18n ui static %}
+{% block title %}{{ group.name }}{% endblock %}
+{% block content %}
+<div hidden data-live-page="{% url 'group_version' group.pk %}" data-version="{{ live_version }}"
+     data-l-changed="{% translate 'Someone changed this page.' %}" data-l-reload="{% translate 'Show changes' %}"></div>
+<header class="room-head">
+  <div class="row"><span class="tag blue code">{{ group.course.code }}</span><small>{{ group.course.name }}</small>{% if leader %}<span class="tag marker">{% translate 'You lead this group' %}</span>{% endif %}</div>
+  <div class="page-head" style="margin:0">
+    <div><h1><span class="mark">{{ group.name }}</span></h1>
+      {% if group.description %}<p>{{ group.description }}</p>{% endif %}</div>
+    <a class="btn btn-ghost" href="{% url 'focus' %}">{% icon 'timer' %}{% translate 'Focus timer' %}</a>
+  </div>
+  <div class="row">
+    <span class="muted">{% translate 'Current topic:' %}</span><strong>{{ group.topic|default:_("not set") }}</strong>
+    {% if leader %}<details class="edit"><summary>{% translate 'change' %}</summary>
+      <form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="topic"><input name="topic" maxlength="150" value="{{ group.topic }}" aria-label="{% translate 'Study topic' %}"><button class="btn-sm">{% translate 'Save topic' %}</button></form></details>{% endif %}
+  </div>
+</header>
+
+<nav class="tabs" data-tabs aria-label="{% translate 'Room sections' %}">
+  <a href="#overview">{% translate 'Overview' %}</a>
+  <a href="#chat">{% icon 'chat' %}{% translate 'Chat' %}</a>
+  <a href="#focus">{% icon 'timer' %}{% translate 'Focus together' %}{% if focus_active %} <span class="tag marker">{% translate 'Live' %}</span>{% endif %}</a>
+  <a href="#polls">{% translate 'Polls' %}{% if polls %} <span class="tag">{{ polls|length }}</span>{% endif %}</a>
+  <a href="#sessions">{% translate 'Sessions' %}{% if sessions %} <span class="tag">{{ sessions|length }}</span>{% endif %}</a>
+  <a href="#tasks">{% translate 'Tasks' %}</a>
+  <a href="#resources">{% translate 'Resources' %}</a>
+  <a href="#members">{% translate 'Members' %} <span class="tag">{{ members|length }}/{{ group.capacity }}</span></a>
+</nav>
+
+{# ------------------------------------------------------------------ overview #}
+<section id="overview" data-tab-panel>
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Next session' %}</h2><a href="#sessions">{% translate 'All sessions' %}</a></div>
+      {% if next_session %}<div class="row"><div class="date-block"><b>{{ next_session.start|date:"j" }}</b><span>{{ next_session.start|date:"M" }}</span></div>
+        <div class="grow"><strong>{{ next_session.title }}</strong><br><small>{{ next_session.start|date:"l H:i" }} – {{ next_session.end|date:"H:i" }}</small></div></div>
+      {% else %}<p class="empty">{% translate 'Nothing planned.' %}</p>{% endif %}
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'My tasks here' %}</h2><a href="#tasks">{% translate 'Task board' %}</a></div>
+      <ul class="list">{% for t in my_open_tasks %}<li><span class="grow">{{ t.title }}</span><span class="tag {% if t.status == 'doing' %}blue{% endif %}">{{ t.get_status_display }}</span><small>{{ t.due|date:"j M" }}</small></li>
+      {% empty %}<li class="empty">{% translate 'No open tasks for you in this group.' %}</li>{% endfor %}</ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Open polls' %}</h2><a href="#polls">{% translate 'All polls' %}</a></div>
+      <ul class="list">{% for p in open_polls %}<li><span class="grow">{{ p.poll.title }}</span>{% if p.voted %}<span class="tag mint">{% icon 'check' %}{% translate 'Voted' %}</span>{% else %}<a class="btn btn-sm btn-soft" href="#polls">{% translate 'Vote' %}</a>{% endif %}</li>
+      {% empty %}<li class="empty">{% translate 'No open polls.' %}</li>{% endfor %}</ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Latest messages' %}</h2><a href="#chat">{% translate 'Open chat' %}</a></div>
+      <ul class="list">{% for m in latest_messages %}<li><span class="grow">{{ m.body|truncatechars:70 }}</span><small>{{ m.author.username }}</small></li>
+      {% empty %}<li class="empty">{% translate 'No messages yet. Ask your group in the chat.' %}</li>{% endfor %}</ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'New resources' %}</h2><a href="#resources">{% translate 'All resources' %}</a></div>
+      <ul class="list">{% for r in latest_resources %}<li><span class="tag {% if r.file %}coral{% else %}blue{% endif %}">{% if r.file %}PDF{% else %}{% translate 'Link' %}{% endif %}</span><span class="grow">{% if r.file %}<a href="{% url 'download' r.pk %}">{{ r.title }}</a>{% else %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.title }}</a>{% endif %}</span></li>
+      {% empty %}<li class="empty">{% translate 'No resources yet.' %}</li>{% endfor %}</ul>
+    </section>
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ chat #}
+<section id="chat" data-tab-panel>
+  {% url 'group_chat' group.pk as chat_url %}{% translate 'No messages yet. Say hello to your group!' as empty_text %}
+  {% include 'study/_chat.html' %}
+</section>
+
+{# ------------------------------------------------------------------ focus together #}
+<section id="focus" data-tab-panel>
+  {% include 'study/_focus_tab.html' %}
+</section>
+
+{# ------------------------------------------------------------------ polls #}
+<section id="polls" data-tab-panel>
+  <details class="add"><summary>{% translate 'Create a poll' %}</summary>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="poll"><div class="form-grid">{{ poll_form.as_p }}</div><button>{% translate 'Create poll' %}</button></form>
+  </details>
+  <div class="grid">
+  {% for p in polls %}
+    <article class="panel">
+      <div class="row between"><span class="tag {% if p.open %}mint{% endif %}">{% if p.open %}{% translate 'Open' %}{% else %}{% translate 'Closed' %}{% endif %}</span>
+        {% if p.can_delete %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="poll_delete"><input type="hidden" name="id" value="{{ p.poll.pk }}"><button class="btn-danger btn-sm" data-confirm="{% translate 'Delete this poll and its votes?' %}">{% translate 'Delete' %}</button></form>{% endif %}</div>
+      <h3 style="margin:10px 0 2px">{{ p.poll.title }}</h3>
+      <small>{% blocktranslate count n=p.total %}{{ n }} vote{% plural %}{{ n }} votes{% endblocktranslate %} — {% translate 'closes' %} {{ p.poll.deadline|date:"j M H:i" }}{% if p.poll.creator %} — {{ p.poll.creator.username }}{% endif %}</small>
+      <form method="post" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="action" value="vote"><input type="hidden" name="poll" value="{{ p.poll.pk }}">
+        {% for o in p.options %}<div class="poll-option">
+          <div class="row between">{% if p.open and not p.voted %}<label><input required type="radio" name="option" value="{{ o.pk }}">{{ o.text }}</label>{% else %}<span>{% if o.pk == p.my_option %}<strong>{{ o.text }} ✓</strong>{% else %}{{ o.text }}{% endif %}</span>{% endif %}<small>{{ o.total }}</small></div>
+          {% if p.voted or not p.open %}<div class="bar blue"><span style="--p: {% if p.total %}{% widthratio o.total p.total 100 %}{% else %}0{% endif %}%"></span></div>{% endif %}
+        </div>{% endfor %}
+        {% if p.open and not p.voted %}<button class="btn-sm" style="margin-top:8px">{% translate 'Vote' %}</button>{% endif %}
+      </form>
+    </article>
+  {% empty %}<p class="empty">{% translate 'No polls yet. Ask your group when or what to study next.' %}</p>{% endfor %}
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ sessions #}
+<section id="sessions" data-tab-panel>
+  {% if leader %}<details class="add"><summary>{% translate 'Schedule a session' %}</summary>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="session"><div class="form-grid">{{ session_form.as_p }}</div><button>{% translate 'Schedule session' %}</button></form></details>{% endif %}
+  <div class="stack">
+  {% for s in sessions %}
+    <article class="panel">
+      <div class="row">
+        <div class="date-block"><b>{{ s.session.start|date:"j" }}</b><span>{{ s.session.start|date:"M" }}</span></div>
+        <div class="grow"><h3>{{ s.session.title }}</h3><small>{{ s.session.start|date:"l H:i" }} – {{ s.session.end|date:"H:i" }}</small></div>
+        {% if s.live %}<span class="tag marker">{% translate 'Happening now' %}</span>{% elif s.ended %}<span class="tag">{% translate 'Finished' %}</span>{% else %}<span class="tag blue">{% translate 'Upcoming' %}</span>{% endif %}
+        {% if s.average %}<span class="tag mint">{% icon 'star' %}{{ s.average|floatformat:1 }}</span>{% endif %}
+      </div>
+      {% if leader %}<div class="row" style="margin-top:10px">
+        <details class="edit"><summary>{% translate 'Edit' %}</summary>
+          <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="session_edit"><input type="hidden" name="id" value="{{ s.session.pk }}">
+            <div class="form-grid"><p><label>{% translate 'Title' %}</label><input name="title" value="{{ s.session.title }}" maxlength="120" required></p>
+            <p><label>{% translate 'Start' %}</label><input type="datetime-local" name="start" value="{{ s.session.start|date:'Y-m-d\TH:i' }}" required></p>
+            <p><label>{% translate 'End' %}</label><input type="datetime-local" name="end" value="{{ s.session.end|date:'Y-m-d\TH:i' }}" required></p></div>
+            <button class="btn-sm">{% translate 'Save changes' %}</button></form></details>
+        <form method="post">{% csrf_token %}<input type="hidden" name="action" value="session_delete"><input type="hidden" name="id" value="{{ s.session.pk }}"><button class="btn-danger btn-sm" data-confirm="{% translate 'Delete this session with its attendance and feedback?' %}">{% translate 'Delete' %}</button></form>
+      </div>{% endif %}
+      {% if s.ended %}
+        {% if leader %}<details class="disclose"><summary>{% translate 'Attendance' %}</summary>
+          <ul class="list">{% for m in members %}{% with st=s.attendance|get:m.user_id %}
+            <li><span class="grow">{{ m.user.username }}</span>
+              <form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="attendance"><input type="hidden" name="session" value="{{ s.session.pk }}"><input type="hidden" name="user" value="{{ m.user_id }}">
+                <button class="btn-sm {% if st != True %}btn-ghost{% endif %}" name="present" value="yes">{% translate 'Present' %}</button>
+                <button class="btn-sm {% if st != False %}btn-ghost{% endif %}" name="present" value="no">{% translate 'Absent' %}</button></form></li>
+          {% endwith %}{% endfor %}</ul></details>{% endif %}
+        {% if s.present %}<details class="disclose"><summary>{% translate 'Rate this session' %}</summary>
+          <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="feedback"><input type="hidden" name="session" value="{{ s.session.pk }}"><div class="form-grid"><p><label for="rating{{ s.session.pk }}">{% translate 'Rating (1–5)' %}</label><select id="rating{{ s.session.pk }}" name="rating">{% for r in '54321' %}<option value="{{ r }}">{{ r }}</option>{% endfor %}</select></p>
+            <p><label for="comment{{ s.session.pk }}">{% translate 'Comment' %}</label><textarea id="comment{{ s.session.pk }}" name="comment" rows="2"></textarea></p></div><button class="btn-sm">{% translate 'Save feedback' %}</button></form></details>{% endif %}
+        {% for f in s.feedback %}<div class="qa-answer">{% icon 'star' %} {{ f.rating }}/5 — {{ f.comment|default:"" }} <small>{{ f.user.username }}</small></div>{% endfor %}
+      {% endif %}
+    </article>
+  {% empty %}<p class="empty">{% translate 'No sessions yet.' %}{% if leader %} {% translate 'Schedule the first one above.' %}{% endif %}</p>{% endfor %}
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ tasks #}
+<section id="tasks" data-tab-panel>
+  {% if leader %}<details class="add"><summary>{% translate 'Assign a task' %}</summary>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="task"><div class="form-grid">{{ task_form.as_p }}</div><button>{% translate 'Assign task' %}</button></form></details>{% endif %}
+  <div class="board">
+  {% for column in task_columns %}
+    <div class="column" data-status="{{ column.status }}">
+      <h3><span>{{ column.label }}</span><span class="tag">{{ column.tasks|length }}</span></h3>
+      {% for t in column.tasks %}
+      <article class="card {% if t.status == 'done' %}done{% endif %}">
+        <h4>{{ t.title }}</h4>
+        <div class="row"><span class="avatar" style="--h: {{ t.assignee.username|hue }};width:24px;height:24px;font-size:.7rem">{{ t.assignee.username|initial }}</span><small class="grow">{{ t.assignee.username }}</small><small>{{ t.due|date:"j M" }}</small></div>
+        {% if leader or t.assignee_id == user.id %}
+        <form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="task_status"><input type="hidden" name="id" value="{{ t.pk }}">
+          {% for value, label in statuses %}{% if value != t.status %}<button class="btn-soft btn-sm" name="status" value="{{ value }}">{% blocktranslate %}Move to {{ label }}{% endblocktranslate %}</button>{% endif %}{% endfor %}</form>
+        {% endif %}
+        {% if leader %}<div class="row">
+          <details class="edit"><summary>{% translate 'Edit' %}</summary>
+            <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="task_edit"><input type="hidden" name="id" value="{{ t.pk }}">
+              <p><label>{% translate 'Title' %}</label><input name="title" value="{{ t.title }}" maxlength="120" required></p>
+              <p><label>{% translate 'Assignee' %}</label><select name="assignee">{% for m in members %}<option value="{{ m.user_id }}" {% if m.user_id == t.assignee_id %}selected{% endif %}>{{ m.user.username }}</option>{% endfor %}</select></p>
+              <p><label>{% translate 'Due date' %}</label><input type="date" name="due" value="{{ t.due|date:'Y-m-d' }}" required></p>
+              <button class="btn-sm">{% translate 'Save changes' %}</button></form></details>
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="task_delete"><input type="hidden" name="id" value="{{ t.pk }}"><button class="btn-danger btn-sm" data-confirm="{% translate 'Delete this task?' %}">{% translate 'Delete' %}</button></form>
+        </div>{% endif %}
+      </article>
+      {% empty %}<small class="empty">{% translate 'Empty' %}</small>{% endfor %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ resources #}
+<section id="resources" data-tab-panel>
+  <details class="add"><summary>{% translate 'Share a PDF or link' %}</summary>
+    <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}<input type="hidden" name="action" value="resource"><div class="form-grid">{{ resource_form.as_p }}</div><button>{% translate 'Share' %}</button></form></details>
+  <section class="panel"><ul class="list">
+  {% for r in resources %}
+    <li><span class="tag {% if r.file %}coral{% else %}blue{% endif %}">{% if r.file %}{% icon 'file' %}PDF{% else %}{% icon 'link' %}{% translate 'Link' %}{% endif %}</span>
+      <div class="grow">{% if r.file %}<a href="{% url 'download' r.pk %}">{{ r.title }}</a>{% else %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.title }}</a>{% endif %}<br><small>{{ r.author.username }} — {{ r.created_at|date:"j M Y" }}</small></div>
+      {% if leader or r.author_id == user.id %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="resource_delete"><input type="hidden" name="id" value="{{ r.pk }}"><button class="btn-danger btn-sm" data-confirm="{% translate 'Delete this resource?' %}">{% translate 'Delete' %}</button></form>{% endif %}</li>
+  {% empty %}<li class="empty">{% translate 'No resources yet. Share lecture notes or a useful link.' %}</li>{% endfor %}
+  </ul></section>
+</section>
+
+{# ------------------------------------------------------------------ members #}
+<section id="members" data-tab-panel>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Members' %}</h2><small>{% blocktranslate with n=members|length c=group.capacity %}{{ n }} of {{ c }} places{% endblocktranslate %}</small></div>
+      <ul class="list">{% for m in members %}
+        <li><span class="avatar" style="--h: {{ m.user.username|hue }}">{{ m.user.username|initial }}</span>
+          <div class="grow"><strong>{{ m.user.username }}</strong>{% if m.user_id == user.id %} <small>({% translate 'you' %})</small>{% endif %}<br><small>{% blocktranslate with d=m.joined_at|date:"j M Y" %}joined {{ d }}{% endblocktranslate %}</small></div>
+          {% if m.role == 'leader' %}<span class="tag marker">{% translate 'Leader' %}</span>{% endif %}
+          {% if leader and m.user_id != user.id %}<form method="post" class="row">{% csrf_token %}<input type="hidden" name="user" value="{{ m.user_id }}">
+            <button class="btn-ghost btn-sm" name="action" value="make_leader" data-confirm="{% translate 'Make this member the group leader? You will become a regular member.' %}">{% translate 'Make leader' %}</button>
+            <button class="btn-danger btn-sm" name="action" value="remove_member" data-confirm="{% translate 'Remove this member from the group?' %}">{% translate 'Remove' %}</button></form>{% endif %}</li>
+      {% endfor %}</ul>
+      {% if not leader %}<form method="post" style="margin-top:16px">{% csrf_token %}<input type="hidden" name="action" value="leave"><button class="btn-danger" data-confirm="{% translate 'Leave this group?' %}">{% icon 'logout' %}{% translate 'Leave group' %}</button></form>{% endif %}
+    </section>
+
+    {% if leader %}<div class="stack">
+      <section class="panel">
+        <div class="panel-head"><h2>{% translate 'Invite a partner' %}</h2></div>
+        {% if invite_candidates %}<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="invite">
+          <select name="recipient" required aria-label="{% translate 'Partner' %}"><option value="">{% translate 'Choose a study partner' %}</option>{% for c in invite_candidates %}<option value="{{ c.pk }}">{{ c.username }}</option>{% endfor %}</select>
+          <button>{% translate 'Send invitation' %}</button></form>
+        {% else %}<p class="empty">{% translate 'Only accepted study partners can be invited.' %} <a href="{% url 'partners' %}">{% translate 'Find partners' %}</a></p>{% endif %}
+      </section>
+      <section class="panel">
+        <details><summary>{% translate 'Group settings' %}</summary>
+          <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="group_edit">{{ group_form.as_p }}<button>{% translate 'Save changes' %}</button></form></details>
+        <form method="post" class="disclose" style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px">{% csrf_token %}<input type="hidden" name="action" value="group_delete">
+          <p class="muted">{% translate 'Deleting the group removes its chat, polls, sessions, tasks and resources for everyone.' %}</p>
+          <button class="btn-danger" style="border-color:var(--coral)" data-confirm="{% translate 'Delete this group for all members? This cannot be undone.' %}">{% translate 'Delete group' %}</button></form>
+      </section>
+    </div>{% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'study/chat.js' %}" defer></script><script src="{% static 'study/live_page.js' %}" defer></script>{% endblock %}

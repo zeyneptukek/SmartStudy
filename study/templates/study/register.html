@@ -1,0 +1,11 @@
+{% extends 'study/_auth.html' %}{% load i18n %}
+{% block title %}{% translate 'Create an account' %}{% endblock %}
+{% block card %}
+<h2>{% translate 'Create an account' %}</h2>
+<p class="muted">{% translate 'Pick a study nickname as your username. Other students never see your email.' %}</p>
+<form method="post" class="form">{% csrf_token %}
+  {{ form.as_p }}
+  <button style="width:100%">{% translate 'Create account' %}</button>
+</form>
+<p style="margin-top:18px">{% translate 'Already have an account?' %} <a href="{% url 'login' %}">{% translate 'Log in' %}</a></p>
+{% endblock %}

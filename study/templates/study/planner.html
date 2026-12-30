@@ -1,0 +1,74 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Calendar & goals' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <h1><span class="mark">{% translate 'Calendar & goals' %}</span></h1>
+  <p>{% translate 'Exams, goals, group sessions and your tasks in one place.' %}</p>
+</div></div>
+
+<section class="panel" style="margin-bottom:18px">
+  <div class="panel-head">
+    <a class="btn btn-ghost btn-sm" href="?month={{ previous }}" aria-label="{% translate 'Previous month' %}">‹</a>
+    <h2>{{ month|date:"F Y" }}</h2>
+    <a class="btn btn-ghost btn-sm" href="?month={{ following }}" aria-label="{% translate 'Next month' %}">›</a>
+  </div>
+  <div class="row" style="margin-bottom:12px"><span class="ev ev-exam">{% translate 'Exam' %}</span><span class="ev ev-goal">{% translate 'Goal deadline' %}</span><span class="ev ev-session">{% translate 'Group session' %}</span><span class="ev ev-task">{% translate 'Task' %}</span><span class="ev ev-meeting">{% translate 'Partner meeting' %}</span></div>
+  <div class="cal-wrap"><table class="calendar">
+    <thead><tr>{% for d in weeks.0 %}<th scope="col">{{ d.date|date:"D" }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for week in weeks %}<tr>{% for cell in week %}
+      <td class="{% if not cell.in_month %}outside{% endif %}{% if cell.today %} today{% endif %}"><span class="num">{{ cell.date.day }}</span>
+        {% for d, title, kind in cell.events %}<span class="ev ev-{{ kind }}" title="{{ title }}">{{ title }}</span>{% endfor %}</td>
+    {% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<div class="grid">
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Exam countdown' %}</h2></div>
+    <details class="add"><summary>{% translate 'Add an exam' %}</summary>
+      <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="exam">{{ exam_form.as_p }}<button>{% translate 'Add exam' %}</button></form></details>
+    <ul class="list">{% for e in exams %}
+      <li><div style="width:64px;text-align:center">{% if e.days < 0 %}<small>{% translate 'done' %}</small>{% elif e.days == 0 %}<span class="days-left soon">!</span><br><small>{% translate 'today' %}</small>{% else %}<span class="days-left {% if e.days <= 7 %}soon{% endif %}">{{ e.days }}</span><br><small>{% blocktranslate count n=e.days %}day{% plural %}days{% endblocktranslate %}</small>{% endif %}</div>
+        <div class="grow"><strong>{{ e.exam.title }}</strong><br><small>{{ e.exam.course.code }} — {{ e.exam.date|date:"l j F" }}</small>
+          <div class="row" style="margin-top:6px">
+            <details class="edit"><summary>{% translate 'Edit' %}</summary>
+              <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="exam_edit"><input type="hidden" name="id" value="{{ e.exam.pk }}">
+                <p><label>{% translate 'Course' %}</label><select name="course">{% for c in courses %}<option value="{{ c.pk }}" {% if c.pk == e.exam.course_id %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></p>
+                <p><label>{% translate 'Title' %}</label><input name="title" value="{{ e.exam.title }}" maxlength="120" required></p>
+                <p><label>{% translate 'Date' %}</label><input type="date" name="date" value="{{ e.exam.date|date:'Y-m-d' }}" required></p>
+                <button class="btn-sm">{% translate 'Save changes' %}</button></form></details>
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="delete_exam"><input type="hidden" name="id" value="{{ e.exam.pk }}"><button class="btn-danger btn-sm" data-confirm="{% translate 'Remove this exam?' %}">{% translate 'Remove' %}</button></form>
+          </div></div></li>
+    {% empty %}<li class="empty">{% translate 'Add your exam dates to see a countdown.' %}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Study goals' %}</h2><a href="{% url 'focus' %}">{% translate 'Log study time' %}</a></div>
+    <details class="add"><summary>{% translate 'Add a goal' %}</summary>
+      <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="goal">{{ goal_form.as_p }}<button>{% translate 'Add goal' %}</button></form></details>
+    <ul class="list">{% for g in goals %}
+      <li><div class="grow">
+        <div class="row between"><strong>{{ g.goal.title }}</strong>{% if g.percent >= 100 %}<span class="tag mint">{% icon 'check' %}{% translate 'Reached' %}</span>{% else %}<small>{{ g.percent }}%</small>{% endif %}</div>
+        <small>{% blocktranslate with m=g.minutes t=g.goal.target_minutes c=g.goal.course.code d=g.goal.deadline|date:"j M" %}{{ m }} of {{ t }} min — {{ c }} — due {{ d }}{% endblocktranslate %}</small>
+        <div class="bar" style="margin:8px 0"><span style="--p: {{ g.percent }}%"></span></div>
+        <div class="row">
+          <details class="edit"><summary>{% translate 'Edit' %}</summary>
+            <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="goal_edit"><input type="hidden" name="id" value="{{ g.goal.pk }}">
+              <p><label>{% translate 'Course' %}</label><select name="course">{% for c in courses %}<option value="{{ c.pk }}" {% if c.pk == g.goal.course_id %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></p>
+              <p><label>{% translate 'Title' %}</label><input name="title" value="{{ g.goal.title }}" maxlength="120" required></p>
+              <p><label>{% translate 'Target minutes' %}</label><input type="number" min="1" max="100000" name="target_minutes" value="{{ g.goal.target_minutes }}" required></p>
+              <p><label>{% translate 'Deadline' %}</label><input type="date" name="deadline" value="{{ g.goal.deadline|date:'Y-m-d' }}" required></p>
+              <button class="btn-sm">{% translate 'Save changes' %}</button></form></details>
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="delete_goal"><input type="hidden" name="id" value="{{ g.goal.pk }}"><button class="btn-danger btn-sm" data-confirm="{% translate 'Remove this goal?' %}">{% translate 'Remove' %}</button></form>
+        </div></div></li>
+    {% empty %}<li class="empty">{% translate 'Goals turn study minutes into visible progress. Add your first one.' %}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Agenda' %}</h2></div>
+    <ul class="list">{% for d, title, kind in events %}
+      <li><div class="date-block"><b>{{ d|date:"j" }}</b><span>{{ d|date:"M" }}</span></div><span class="grow">{{ title }}</span><span class="ev ev-{{ kind }}">{% if kind == 'exam' %}{% translate 'Exam' %}{% elif kind == 'goal' %}{% translate 'Goal' %}{% elif kind == 'session' %}{% translate 'Session' %}{% elif kind == 'meeting' %}{% translate 'Partner meeting' %}{% else %}{% translate 'Task' %}{% endif %}</span></li>
+    {% empty %}<li class="empty">{% translate 'Nothing upcoming.' %}</li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

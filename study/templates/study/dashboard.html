@@ -1,0 +1,97 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Dashboard' %}{% endblock %}
+{% block content %}
+<div class="welcome">
+  <div>
+    <h1><span class="mark">{% blocktranslate with name=user.first_name|default:user.username %}Hi, {{ name }}{% endblocktranslate %}</span></h1>
+    <p class="muted" style="margin-top:10px">{% if sessions %}{% blocktranslate with title=sessions.0.title time=sessions.0.start|date:"D H:i" %}Your next session is “{{ title }}” on {{ time }}.{% endblocktranslate %}{% else %}{% translate 'No sessions planned yet. A focus block is a good start.' %}{% endif %}</p>
+  </div>
+  <div class="row">
+    <a class="btn" href="{% url 'focus' %}">{% icon 'timer' %}{% translate 'Start focusing' %}</a>
+    <a class="btn btn-ghost" href="{% url 'partners' %}">{% translate 'Find partners' %}</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div><strong>{{ minutes }}</strong><span>{% translate 'minutes studied in the last 7 days' %}</span></div>
+  <div><strong>{{ groups|length }}</strong><span>{% translate 'study groups' %}</span></div>
+  <div><strong>{% if me %}#{{ me.rank }}{% else %}—{% endif %}</strong><span>{% translate 'place on this week’s leaderboard' %}</span></div>
+  <div><strong>{{ badge_count }}<small> / 6</small></strong><span>{% translate 'badges earned' %}</span></div>
+</div>
+
+<div class="grid-2">
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'This week' %}</h2><a href="{% url 'statistics' %}">{% translate 'All statistics' %}</a></div>
+      <div class="week-chart" role="img" aria-label="{% translate 'Minutes studied per day' %}">
+        {% for d in days %}<div class="col"><div class="stick {% if d.minutes %}has{% endif %} {% if forloop.last %}today{% endif %}" style="--p: {{ d.percent }}%">{% if d.minutes %}<em>{{ d.minutes }}</em>{% endif %}</div><span>{{ d.day|date:"D" }}</span></div>{% endfor %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Coming up' %}</h2><a href="{% url 'planner' %}">{% translate 'Open calendar' %}</a></div>
+      <ul class="list">
+        {% for s in sessions %}
+        <li><div class="date-block"><b>{{ s.start|date:"j" }}</b><span>{{ s.start|date:"M" }}</span></div>
+          <div class="grow"><a href="{% url 'room' s.group_id %}#sessions"><strong>{{ s.title }}</strong></a><br><small>{{ s.group.name }} — {{ s.start|date:"H:i" }}–{{ s.end|date:"H:i" }}</small></div>
+          <span class="tag blue">{% translate 'Session' %}</span></li>
+        {% endfor %}
+        {% for e in exams %}
+        <li><div class="date-block"><b>{{ e.exam.date|date:"j" }}</b><span>{{ e.exam.date|date:"M" }}</span></div>
+          <div class="grow"><strong>{{ e.exam.title }}</strong><br><small>{{ e.exam.course.code }}</small></div>
+          <span class="tag coral">{% blocktranslate count days=e.days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}</span></li>
+        {% endfor %}
+        {% for m in meetings %}
+        <li><div class="date-block"><b>{{ m.start|date:"j" }}</b><span>{{ m.start|date:"M" }}</span></div>
+          <div class="grow"><a href="{% url 'partner_space' m.partnership_id %}#meetings"><strong>{{ m.title }}</strong></a><br><small>{{ m.start|date:"j M H:i" }}{% if m.place %} — {{ m.place }}{% endif %}</small></div>
+          <span class="tag marker">{% translate 'Partner meeting' %}</span></li>
+        {% endfor %}
+        {% if not sessions and not exams and not meetings %}<li class="empty">{% translate 'Nothing scheduled.' %} <a href="{% url 'planner' %}">{% translate 'Add an exam' %}</a></li>{% endif %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'My tasks' %}</h2></div>
+      <ul class="list">
+        {% for t in tasks %}<li><div class="grow"><a href="{% url 'room' t.group_id %}#tasks">{{ t.title }}</a><br><small>{{ t.group.name }}</small></div><span class="tag {% if t.status == 'doing' %}blue{% endif %}">{{ t.get_status_display }}</span><small>{{ t.due|date:"j M" }}</small></li>
+        {% empty %}<li class="empty">{% translate 'No open tasks. Nice.' %}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Leaderboard' %}</h2><a href="{% url 'leaderboard' %}">{% translate 'See all' %}</a></div>
+      {% if me %}<div class="rank-me"><strong>#{{ me.rank }}</strong><div>{% blocktranslate with m=me.total %}You studied {{ m }} minutes this week.{% endblocktranslate %}</div></div>{% endif %}
+      <ul class="list">
+        {% for r in leaders %}<li><b style="width:22px">{{ r.rank }}</b><span class="avatar" style="--h: {{ r.username|hue }}">{{ r.username|initial }}</span><span class="grow">{{ r.username }}</span><strong>{{ r.total }} {% translate 'min' %}</strong></li>
+        {% empty %}<li class="empty">{% translate 'Nobody has logged study time this week yet.' %}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Goals' %}</h2><a href="{% url 'planner' %}">{% translate 'Manage' %}</a></div>
+      <ul class="list">
+        {% for g in goals %}<li><div class="grow"><div class="row between"><strong>{{ g.goal.title }}</strong><small>{{ g.percent }}%</small></div><div class="bar" style="margin-top:8px"><span style="--p: {{ g.percent }}%"></span></div></div></li>
+        {% empty %}<li class="empty">{% translate 'Set a goal to track your progress.' %}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'My study partners' %}</h2><a href="{% url 'requests' %}">{% translate 'Manage' %}</a></div>
+      <ul class="list">
+        {% for p in partners %}<li><span class="avatar" style="--h: {{ p.person.username|hue }}">{{ p.person.username|initial }}</span><span class="grow">{{ p.person.username }}</span><a class="btn btn-sm btn-soft" href="{% url 'partner_space' p.id %}">{% translate 'Open space' %}</a></li>
+        {% empty %}<li class="empty">{% translate 'No partners yet.' %} <a href="{% url 'partners' %}">{% translate 'Find partners' %}</a></li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'My groups' %}</h2><a href="{% url 'groups' %}">{% translate 'Browse' %}</a></div>
+      <ul class="list">
+        {% for g in groups %}<li><span class="tag blue code">{{ g.course.code }}</span><a class="grow" href="{% url 'room' g.pk %}">{{ g.name }}</a><small>{{ g.member_count }}/{{ g.capacity }}</small></li>
+        {% empty %}<li class="empty">{% translate 'You are not in a group yet.' %} <a href="{% url 'groups' %}">{% translate 'Find one' %}</a></li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

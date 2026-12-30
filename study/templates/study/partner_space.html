@@ -1,0 +1,75 @@
+{% extends 'study/base.html' %}{% load i18n ui static %}
+{% block title %}{{ other.username }}{% endblock %}
+{% block content %}
+<div hidden data-live-page="{% url 'partner_version' p.pk %}" data-version="{{ live_version }}"
+     data-l-changed="{% translate 'Someone changed this page.' %}" data-l-reload="{% translate 'Show changes' %}"></div>
+<header class="room-head">
+  <div class="row"><span class="tag marker">{% translate 'Partner space' %}</span><small>{% translate 'Only the two of you can see this page.' %}</small></div>
+  <div class="page-head" style="margin:0">
+    <div class="row"><span class="avatar lg" style="--h: {{ other.username|hue }}">{{ other.username|initial }}</span>
+      <h1><span class="mark">{% blocktranslate with name=other.username %}You and {{ name }}{% endblocktranslate %}</span></h1></div>
+    <a class="btn btn-ghost" href="{% url 'focus' %}">{% icon 'timer' %}{% translate 'Focus timer' %}</a>
+  </div>
+  <div class="row">
+    <span class="muted">{% translate 'Shared courses:' %}</span>
+    {% for c in common_courses %}<span class="tag blue code" title="{{ c.name }}">{{ c.code }}</span>{% empty %}<small>{% translate 'none' %}</small>{% endfor %}
+  </div>
+  <div class="row">
+    <span class="muted">{% translate 'Both free:' %}</span>
+    {% for s in common_slots|slice:":6" %}<span class="tag mint">{{ s }}</span>{% empty %}<small>{% translate 'No shared free hours yet. Mark your hours in your profile.' %}</small>{% endfor %}
+    {% if common_slots|length > 6 %}<small>+{{ common_slots|length|add:"-6" }}</small>{% endif %}
+  </div>
+</header>
+
+<nav class="tabs" data-tabs aria-label="{% translate 'Partner space sections' %}">
+  <a href="#chat">{% icon 'chat' %}{% translate 'Chat' %}</a>
+  <a href="#focus">{% icon 'timer' %}{% translate 'Focus together' %}{% if focus_active %} <span class="tag marker">{% translate 'Live' %}</span>{% endif %}</a>
+  <a href="#meetings">{% translate 'Study meetings' %}{% if upcoming %} <span class="tag">{{ upcoming|length }}</span>{% endif %}</a>
+  <a href="#todos">{% translate 'Shared to-dos' %}</a>
+</nav>
+
+<section id="chat" data-tab-panel>
+  {% url 'partner_chat' p.pk as chat_url %}{% blocktranslate with name=other.username asvar empty_text %}No messages yet. Say hello to {{ name }}!{% endblocktranslate %}
+  {% include 'study/_chat.html' %}
+</section>
+
+<section id="focus" data-tab-panel>
+  {% include 'study/_focus_tab.html' %}
+</section>
+
+<section id="meetings" data-tab-panel>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Upcoming meetings' %}</h2></div>
+      <ul class="list">{% for m in upcoming %}
+        <li><div class="date-block"><b>{{ m.start|date:"j" }}</b><span>{{ m.start|date:"M" }}</span></div>
+          <div class="grow"><strong>{{ m.title }}</strong><br><small>{{ m.start|date:"l H:i" }}–{{ m.end|date:"H:i" }}{% if m.place %} — {{ m.place }}{% endif %} — {{ m.created_by.username }}</small></div>
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="meeting_delete"><input type="hidden" name="id" value="{{ m.pk }}">
+            <button class="btn-danger btn-sm" data-confirm="{% translate 'Cancel this meeting?' %}">{% translate 'Cancel' %}</button></form></li>
+      {% empty %}<li class="empty">{% translate 'No meetings planned. Pick one of your shared free hours.' %}</li>{% endfor %}</ul>
+      {% if past %}<details class="disclose"><summary>{% translate 'Past meetings' %}</summary><ul class="list">{% for m in past %}<li><small>{{ m.start|date:"j M H:i" }}</small><span class="grow">{{ m.title }}</span></li>{% endfor %}</ul></details>{% endif %}
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>{% translate 'Plan a meeting' %}</h2></div>
+      <form method="post" class="form">{% csrf_token %}<input type="hidden" name="action" value="meeting">{{ meeting_form.as_p }}<button>{% translate 'Plan meeting' %}</button></form>
+    </section>
+  </div>
+</section>
+
+<section id="todos" data-tab-panel>
+  <section class="panel">
+    <form method="post" class="inline-form" style="margin-bottom:14px">{% csrf_token %}<input type="hidden" name="action" value="todo">
+      <label class="sr-only" for="todo_title">{% translate 'New to-do' %}</label>
+      <input id="todo_title" name="title" maxlength="150" required placeholder="{% translate 'e.g. Solve 10 JOIN questions before Friday' %}">
+      <button>{% icon 'plus' %}{% translate 'Add' %}</button></form>
+    <ul class="list">{% for t in todos %}
+      <li><form method="post">{% csrf_token %}<input type="hidden" name="action" value="todo_toggle"><input type="hidden" name="id" value="{{ t.pk }}">
+          <button class="check-btn {% if t.status == 'done' %}on{% endif %}" aria-label="{% if t.status == 'done' %}{% translate 'Mark as not done' %}{% else %}{% translate 'Mark as done' %}{% endif %}">{% if t.status == 'done' %}{% icon 'check' %}{% endif %}</button></form>
+        <div class="grow"><span class="{% if t.status == 'done' %}todo-done{% endif %}">{{ t.title }}</span><br><small>{{ t.assignee.username }}</small></div>
+        <form method="post">{% csrf_token %}<input type="hidden" name="action" value="todo_delete"><input type="hidden" name="id" value="{{ t.pk }}">
+          <button class="icon-btn" aria-label="{% translate 'Delete' %}">{% icon 'close' %}</button></form></li>
+    {% empty %}<li class="empty">{% translate 'Write down what the two of you want to get done.' %}</li>{% endfor %}</ul>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'study/chat.js' %}" defer></script><script src="{% static 'study/live_page.js' %}" defer></script>{% endblock %}

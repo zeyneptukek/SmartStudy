@@ -1,0 +1,13 @@
+{% load i18n ui %}<div class="chat" data-chat data-url="{{ chat_url }}"
+     data-l-delete="{% translate 'Delete' %}" data-l-confirm="{% translate 'Delete this message?' %}"
+     data-l-empty="{{ empty_text }}" data-l-sending="{% translate 'sending…' %}"
+     data-l-failed="{% translate 'The message could not be sent. Try again.' %}"
+     data-l-offline="{% translate 'No connection to the site. Your message is still in the box.' %}"
+     data-l-expired="{% translate 'Your session has expired. Reload the page (F5) and send again.' %}">
+  <div class="chat-log" data-chat-log aria-live="polite"><noscript>{% translate 'Turn on JavaScript to use the chat.' %}</noscript></div>
+  <form class="chat-form" data-chat-form>
+    <label class="sr-only" for="chat-body">{% translate 'Message' %}</label>
+    <textarea id="chat-body" name="body" maxlength="1000" required placeholder="{% translate 'Write a message… (Enter to send)' %}"></textarea>
+    <button aria-label="{% translate 'Send' %}">{% icon 'send' %}</button>
+  </form>
+</div>

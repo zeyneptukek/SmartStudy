@@ -1,0 +1,24 @@
+{% extends 'study/base.html' %}{% load i18n ui static %}
+{% block body %}
+<div class="auth-tools">
+  <button class="tool" type="button" data-theme-toggle aria-label="{% translate 'Switch light or dark theme' %}">{% icon 'moon' %}</button>
+  {% include 'study/_language.html' %}
+</div>
+<div class="auth">
+  <section class="auth-side">
+    <a class="brand" href="{% url 'login' %}"><img class="brand-logo" src="{% static 'study/logo-96.png' %}" alt="" width="40" height="40"><span class="brand-name">SmartStudy</span></a>
+    <h1><span class="mark">{% translate 'Study smarter, together.' %}</span></h1>
+    <ul>
+      <li>{% icon 'users' %}<span>{% translate 'Meet classmates who take your courses and are free when you are.' %}</span></li>
+      <li>{% icon 'chat' %}<span>{% translate 'Plan sessions, vote on topics and share notes in your group room.' %}</span></li>
+      <li>{% icon 'timer' %}<span>{% translate 'Focus with Pomodoro, set goals and see your progress grow.' %}</span></li>
+    </ul>
+  </section>
+  <main class="auth-main">
+    <div class="auth-card">
+      {% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+      {% block card %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

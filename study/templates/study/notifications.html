@@ -1,0 +1,44 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Notifications' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1><span class="mark">{% translate 'Notifications' %}</span></h1>
+  <p>{% translate 'New notifications appear here and as a pop-up while you use the site.' %}</p></div>
+  <div class="row">
+    <form method="post" data-notification-form>{% csrf_token %}<input type="hidden" name="action" value="read_all"><button class="btn-ghost">{% icon 'check' %}{% translate 'Mark all as read' %}</button></form>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="clear"><button class="btn-danger" data-confirm="{% translate 'Delete all read notifications?' %}">{% translate 'Clear read' %}</button></form>
+  </div></div>
+
+{% if incoming %}
+<section class="panel answer-panel" style="margin-bottom:18px">
+  <div class="panel-head"><h2>{% translate 'Waiting for your answer' %}</h2><span class="tag marker">{{ incoming|length }}</span></div>
+  <ul class="list">
+    {% for r in incoming %}
+    <li><span class="avatar" style="--h: {{ r.sender.username|hue }}">{{ r.sender.username|initial }}</span>
+      <div class="grow"><strong>{{ r.sender.username }}</strong> <small>{% translate 'wants to study with you' %}</small></div>
+      <form method="post" action="{% url 'requests' %}" class="row">{% csrf_token %}<input type="hidden" name="id" value="{{ r.pk }}"><input type="hidden" name="next" value="{% url 'notifications' %}">
+        <button name="action" value="accepted">{% icon 'check' %}{% translate 'Accept' %}</button>
+        <button class="btn-ghost" name="action" value="declined">{% translate 'Decline' %}</button></form></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<div class="grid-2">
+  <section class="panel">
+    <ul class="list" data-notification-list>{% for n in items %}
+      <li data-notification class="{% if not n.read %}unread{% endif %}">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="grow">{% if n.link %}<a href="{{ n.link }}">{{ n.message }}</a>{% else %}{{ n.message }}{% endif %}<br><small>{{ n.created_at|timesince }}</small></div>
+        <form method="post" class="row" data-notification-form>{% csrf_token %}<input type="hidden" name="id" value="{{ n.pk }}">
+          {% if not n.read %}<button class="btn-ghost btn-sm" name="action" value="read">{% translate 'Mark as read' %}</button>{% endif %}
+          <button class="btn-danger btn-sm" name="action" value="delete">{% translate 'Delete' %}</button></form></li>
+    {% empty %}<li class="empty">{% translate 'You are all caught up.' %}</li>{% endfor %}</ul>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>{% translate 'Sessions in the next 2 days' %}</h2></div>
+    <ul class="list">{% for s in reminders %}
+      <li><div class="date-block"><b>{{ s.start|date:"j" }}</b><span>{{ s.start|date:"M" }}</span></div><div class="grow"><a href="{% url 'room' s.group_id %}#sessions">{{ s.title }}</a><br><small>{{ s.group.name }} — {{ s.start|date:"H:i" }}</small></div></li>
+    {% empty %}<li class="empty">{% translate 'No sessions in the next two days.' %}</li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

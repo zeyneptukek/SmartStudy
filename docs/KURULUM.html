@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SmartStudy Kurulum</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">SmartStudy Kurulum</h1>
+</header>
+<h1 id="smartstudy-django-baştan-sona-kurulum-rehberi">SmartStudy Django
+— Baştan sona kurulum rehberi</h1>
+<p>Bu rehber Windows 10/11, PowerShell, VS Code, Python 3.12 veya 3.13
+ve PostgreSQL/pgAdmin içindir. PHP gerekmez. Yeni bir veritabanı
+kullanacağız: <strong>smartstudy_django</strong>. Eski PHP projesinin
+SQL dosyalarını çalıştırmayın. Bu paket bir yerel eğitim prototipidir.
+Migration, demo veri, SQL dosyaları ve 18 otomatik test hazırlama
+ortamında PostgreSQL 16 ve SQLite üzerinde çalıştırıldı; kendi
+bilgisayarınızda da aşağıdaki adımlarla doğrulayın.</p>
+<h2 id="sürüm-2de-neler-yeni">Sürüm 2’de neler yeni?</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Özellik</th>
+<th>Nerede</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Yeni tasarım: lacivert menü, fosforlu kalem başlıklar, kendi
+sunucunuzdan yüklenen yazı tipleri (internetsiz de çalışır)</td>
+<td>Tüm sayfalar</td>
+</tr>
+<tr class="even">
+<td>Açık / koyu tema (tarayıcıda hatırlanır)</td>
+<td>Sol menü altı → Tema</td>
+</tr>
+<tr class="odd">
+<td>Türkçe / İngilizce arayüz (profilde saklanır; bildirimler alıcının
+dilinde oluşur)</td>
+<td>Sol menü altı → TR / EN</td>
+</tr>
+<tr class="even">
+<td>Mobil uyum: hamburger menü, kaydırılabilir sekmeler, takvim ve görev
+panosu</td>
+<td>Telefonda veya F12 → mobil görünüm</td>
+</tr>
+<tr class="odd">
+<td>Canlı bildirimler: menüde okunmamış sayısı, 20 sn’de bir kontrol,
+açılır bildirim, sayfayı yenilemeden okundu/sil</td>
+<td>Her sayfa, Notifications</td>
+</tr>
+<tr class="even">
+<td>Liderlik tablosu (7 gün / 30 gün / tüm zamanlar, herkes / gruplarım;
+DENSE_RANK window function)</td>
+<td>Leaderboard; profilde gizlenebilir</td>
+</tr>
+<tr class="odd">
+<td>Eksik CRUD’lar: grup düzenle/sil, gruptan ayrıl, liderliği devret,
+üye çıkar, oturum/görev düzenle-sil, anket sil (her üye anket açabilir),
+kaynak sil, soru/cevap düzenle-sil, sınav/hedef düzenle, çalışma kaydı
+sil, gönderilen isteği iptal, partneri kaldır, bildirim sil</td>
+<td>İlgili sayfalar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Eski sürümü zaten kurduysanız:</strong> modeller değiştiği
+için en kolayı veritabanını sıfırlamaktır. pgAdmin’de
+<code>smartstudy_django</code> → sağ tık → Delete (veya
+<code>DROP DATABASE smartstudy_django;</code>), sonra 3. adımdan devam
+edin. Kendi ürettiğiniz eski
+<code>study/migrations/0001_initial.py</code> dosyasını silin;
+pakettekini kullanın.</p>
+<h2 id="en-hızlı-yol-calistir.bat-windows">En hızlı yol: CALISTIR.bat
+(Windows)</h2>
+<p>Python 3.13’ü python.org’dan kurun (ilk ekranda <strong>Add
+python.exe to PATH</strong> kutusunu işaretleyin). Zip’i çıkarın ve
+klasördeki <code>CALISTIR.bat</code> dosyasına çift tıklayın. İlk
+seferde sanal ortam, paketler, tablolar ve demo veriler kurulur; site
+tarayıcıda açılır. Sonraki seferlerde aynı dosya doğrudan siteyi açar.
+Bu yol SQLite kullanır; PostgreSQL kurulumu için aşağıdaki adımlara
+devam edin.</p>
+<h2 id="birden-fazla-bilgisayarda-ortak-kullanım-agda_paylas.bat">Birden
+fazla bilgisayarda ortak kullanım: AGDA_PAYLAS.bat</h2>
+<p>Her bilgisayar CALISTIR.bat ile kendi ayrı veritabanını kullanır; bu
+yüzden birinin kurduğu grubu diğeri göremez. Ortak kullanım için bir
+bilgisayar sunucu olur: o bilgisayarda
+<strong>AGDA_PAYLAS.bat</strong>’a çift tıklayın (Windows Güvenlik
+Duvarı sorarsa “Erişime izin ver”). Pencerede
+<code>http://192.168.x.x:8000</code> gibi bir adres yazar; aynı
+Wi-Fi’deki diğer bilgisayarlar bu adresi tarayıcıya yazar ve kendi
+hesaplarıyla giriş yapar. Herkes aynı veriyi görür. Okul ağı cihazların
+birbirini görmesini engelliyorsa telefondan internet paylaşımı açıp
+hepsini ona bağlayın. Bu mod yerel ağ içindir; internete açık
+değildir.</p>
+<h2 id="kurmadan-denemek-github-codespaces">Kurmadan denemek: GitHub
+Codespaces</h2>
+<p>Bilgisayara hiçbir şey kurmadan, tarayıcıda çalıştırmak için: projeyi
+bir GitHub reposuna yükleyin (<code>manage.py</code> reponun en üst
+klasöründe olmalı ve gizli <code>.devcontainer</code> klasörü de
+yüklenmeli) → repo sayfasında <strong>Code → Codespaces → Create
+codespace on main</strong>. İlk açılış birkaç dakika sürer; paketler,
+tablolar ve demo veriler otomatik kurulur, site 8000 portunda açılır
+(açılmazsa alttaki <strong>Ports</strong> sekmesinde 8000 satırındaki
+küre simgesine tıklayın). <code>alex_demo</code> /
+<code>DemoStudy2026!</code> ile giriş yapın. Bu mod PostgreSQL yerine
+SQLite kullanır; PostgreSQL’e özel SQL dosyaları için yerel kurulum
+gerekir. İş bitince codespace’i durdurun (ücretsiz aylık kota
+tüketilmesin).</p>
+<h2 id="zipi-açma">1. ZIP’i açma</h2>
+<p><code>SmartStudy_Django.zip</code> dosyasına sağ tıklayın → Tümünü
+ayıkla. VS Code → File → Open Folder ile <code>SmartStudy_Django</code>
+klasörünü açın. Terminal → New Terminal. <code>manage.py</code>,
+<code>requirements.txt</code>, <code>smartstudy</code>,
+<code>study</code>, <code>database</code>, <code>docs</code>
+görünmelidir. Terminalde:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Location</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-ChildItem</span></span></code></pre></div>
+<p><code>manage.py</code> görünmüyorsa doğru klasöre <code>cd</code> ile
+geçin. İç içe klasör oluşmuş olabilir. Python’u kontrol edin:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span>3<span class="op">.</span><span class="fu">12</span> <span class="op">--</span>version</span></code></pre></div>
+<p>Python 3.12 yerine 3.13 varsa <code>py -3.13</code> kullanın.
+<code>py</code> yoksa <code>python --version</code> ile kontrol edin.
+Python yüklü değilse resmi Python sitesinden 3.12 veya 3.13 yükleyin
+(Windows installer, PATH seçeneği). PostgreSQL ve pgAdmin yüklü değilse
+resmi PostgreSQL Windows yükleyicisini kullanın; kurulumda
+belirlediğiniz postgres parolasını güvenli yerde saklayın.</p>
+<h2 id="python-sanal-ortamı-ve-django-kurulumu">2. Python sanal ortamı
+ve Django kurulumu</h2>
+<p>Proje klasöründeki PowerShell terminalinde sırayla:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span>3<span class="op">.</span><span class="fu">12</span> <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m pip install <span class="op">-</span>r requirements<span class="op">.</span><span class="fu">txt</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m django <span class="op">--</span>version</span></code></pre></div>
+<p>Bu yöntem sanal ortamı ayrıca etkinleştirmeyi gerektirmez. Python
+3.13 kullanıyorsanız ilk komutta 3.12’yi 3.13 yapın. Pip için internet
+bağlantısı gerekir. Beklenen Django sürümü 5.2.x.
+<code>psycopg[binary]</code> PostgreSQL bağlantı sürücüsüdür.</p>
+<h2 id="postgresql-veritabanını-oluşturun">3. PostgreSQL veritabanını
+oluşturun</h2>
+<ol type="1">
+<li>pgAdmin’i açın. Servers → PostgreSQL sunucusuna bağlanın. Parola
+sorarsa PostgreSQL kurulumunda belirlediğiniz parolayı girin.</li>
+<li>Databases → sağ tık → Create → Database. Database alanına
+<code>smartstudy_django</code> yazın, Save.</li>
+<li>Alternatif olarak default <code>postgres</code> database üzerinde
+Query Tool açıp <code>database/01_create_database.sql</code>
+dosyasındaki kodu çalıştırabilirsiniz; <strong>iki yöntemin yalnızca
+birini</strong> kullanın.</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> smartstudy_django;</span></code></pre></div>
+<ol start="4" type="1">
+<li>Databases → Refresh. <code>smartstudy_django</code> görünmeli.
+Şimdilik tablolar yok.</li>
+</ol>
+<h2 id="djangoyu-postgresqle-bağlayın">4. Django’yu PostgreSQL’e
+bağlayın</h2>
+<p>VS Code PowerShell terminalinde (parola yazdığınızda ekranda
+görünmemesi için aşağıdaki yöntem):</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>DB_NAME <span class="op">=</span> <span class="st">&#39;smartstudy_django&#39;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>DB_USER <span class="op">=</span> <span class="st">&#39;postgres&#39;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>DB_HOST <span class="op">=</span> <span class="st">&#39;127.0.0.1&#39;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>DB_PORT <span class="op">=</span> <span class="st">&#39;5432&#39;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="va">$secure</span> <span class="op">=</span> <span class="fu">Read-Host</span> <span class="st">&#39;PostgreSQL password&#39;</span> <span class="op">-</span>AsSecureString</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>DB_PASSWORD <span class="op">=</span> <span class="op">[</span>System<span class="op">.</span><span class="fu">Net</span><span class="op">.</span><span class="fu">NetworkCredential</span><span class="op">]::</span>new<span class="op">(</span><span class="st">&#39;&#39;</span><span class="op">,</span> <span class="va">$secure</span><span class="op">).</span><span class="fu">Password</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">Remove-Variable</span> secure</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">Remove-Item</span> Env<span class="op">:</span>USE_SQLITE <span class="op">-</span>ErrorAction SilentlyContinue</span></code></pre></div>
+<p>Bunlar yalnızca açık terminal için geçerlidir. Yeni terminal
+açtığınızda yeniden ayarlayın. Farklı port veya kullanıcı
+kullanıyorsanız değiştirin. Parolayı Python dosyasına, GitHub’a veya
+rapora yazmayın. <code>smartstudy/settings.py</code> bu değişkenleri
+okur. <code>postgres</code> kullanıcısı yerel eğitim amaçlıdır; canlı
+hosting için ayrı, sınırlı yetkili bir DB kullanıcısı gerekir.</p>
+<h2 id="tabloları-oluşturun-django-migrations">5. Tabloları oluşturun
+(Django migrations)</h2>
+<p>Başlangıç migration dosyası
+(<code>study/migrations/0001_initial.py</code>) pakette hazır gelir.
+Tabloları oluşturmak için:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> check</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> migrate</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> showmigrations</span></code></pre></div>
+<p>Beklenen: <code>migrate</code> işlemleri OK yazar,
+<code>showmigrations</code> <code>[X]</code> gösterir. Model değişince
+bir kişi <code>makemigrations study</code> ile yeni migration üretir ve
+ekibe gönderir; diğerleri yalnızca <code>migrate</code> çalıştırır.</p>
+<p>pgAdmin → smartstudy_django → Schemas → public → Tables → Refresh. 22
+<code>study_</code> tablosu ve Django’nun <code>auth_user</code>,
+<code>auth_group</code>, <code>django_session</code> gibi ek tabloları
+oluşur. Projenin tabloları <code>auth_user</code> + 22
+<code>study_</code> tablosu = <strong>23 tablodur</strong>; geri
+kalanlar Django’nun hazır tablolarıdır (pgAdmin’de toplam 32 görünür).
+Query Tool’da:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> table_name <span class="kw">FROM</span> information_schema.<span class="kw">tables</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> table_schema<span class="op">=</span><span class="st">&#39;public&#39;</span> <span class="kw">AND</span> table_type<span class="op">=</span><span class="st">&#39;BASE TABLE&#39;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> table_name;</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> information_schema.<span class="kw">tables</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> table_schema<span class="op">=</span><span class="st">&#39;public&#39;</span> <span class="kw">AND</span> <span class="kw">left</span>(table_name,<span class="dv">6</span>)<span class="op">=</span><span class="st">&#39;study_&#39;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> table_type<span class="op">=</span><span class="st">&#39;BASE TABLE&#39;</span>;</span></code></pre></div>
+<p>İkinci sonuç 22 olmalıdır.</p>
+<h2 id="postgresqle-özel-view-function-ve-trigger">6. PostgreSQL’e özel
+View, Function ve Trigger</h2>
+<p>pgAdmin’de <strong>smartstudy_django</strong> üzerinde sağ tık →
+Query Tool. VS Code’da <code>database/02_postgresql_features.sql</code>
+açın. Tüm içeriği Query Tool’a yapıştırın → Execute (F5). Bu dosya üç
+view (ders toplamları, oylama sonuçları, haftalık liderlik tablosu), bir
+ilerleme fonksiyonu ve üç doğrulama trigger’ı (oy, çalışma kaydı,
+sohbet: grup sohbetine yalnızca üyeler, partner sohbetine yalnızca iki
+partner yazabilir) kurar. Django modelleri temel tablo yapısını zaten
+oluşturdu; PHP şemasını veya ayrı CREATE TABLE kodunu çalıştırmayın. Bu
+SQL, database dersi için Django migration dışında eklenmiştir; yeni DB
+kuran her ekip üyesi aynı dosyayı bir kez çalıştırmalıdır. Yeniden
+çalıştırılabilir.</p>
+<h2 id="örnek-veri-yükleyin">7. Örnek veri yükleyin</h2>
+<p>Terminalde (aynı ortam değişkenleri geçerli olmalı):</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> seed_demo</span></code></pre></div>
+<p>Bu komut 4 örnek kullanıcı, 4 ders, 1 grup, oylama, görev, kaynak,
+sohbet, sınav, hedef ve çalışma kaydı oluşturur. Hesaplar hayalidir,
+gerçek öğrencilerin verisi değildir. Komut mevcut kayıtları çoğunlukla
+korur ve yeni oluşturulan hesaplara parola atar. Demo tarihleri ilk
+çalıştırma tarihine göre belirlenir. Sonradan tekrar çalıştırmak eski
+tarihleri güncellemez.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Kullanıcı adı</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>alex_demo</td>
+<td>Student / Group leader</td>
+</tr>
+<tr class="even">
+<td>mina_demo</td>
+<td>Student / Group member</td>
+</tr>
+<tr class="odd">
+<td>robin_demo</td>
+<td>Student / Outside group</td>
+</tr>
+<tr class="even">
+<td>demo_admin</td>
+<td>Administrator</td>
+</tr>
+</tbody>
+</table>
+<p>Yeni demo hesaplarının parolası: <code>DemoStudy2026!</code>.
+Yalnızca yerel testte kullanın. Herkese açık sunucuda demo hesaplarını
+yayınlamayın. Kendi admin hesabınızı oluşturmak isterseniz:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> createsuperuser</span></code></pre></div>
+<p>İstenen username, email ve şifreyi yazın; parola ekranda
+görünmez.</p>
+<h2 id="web-sitesini-açın">8. Web sitesini açın</h2>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> runserver 127<span class="op">.</span><span class="fu">0</span><span class="op">.</span><span class="fu">0</span><span class="op">.</span><span class="fu">1</span><span class="op">:</span>8000</span></code></pre></div>
+<p>Edge/Chrome’da <code>http://127.0.0.1:8000/</code> açın. Login
+sayfası çıkmalıdır. <code>alex_demo</code> ile giriş yapın. Admin
+sayfası <code>http://127.0.0.1:8000/admin/</code>. Sunucuyu durdurmak
+için terminalde Ctrl+C. Başka terminal açmanız gerekirse DB
+değişkenlerini yeniden ayarlayın.</p>
+<h2 id="özellikleri-adım-adım-test-edin">9. Özellikleri adım adım test
+edin</h2>
+<p>Alex’i normal pencerede, Mina’yı gizli pencerede açın. Robin ve admin
+için ayrı tarayıcı profili kullanabilir veya çıkış yapıp giriş
+yapabilirsiniz. Aşağıdaki başlangıç beklentileri yeni demo verilerine
+göredir; veri ekledikçe değişir.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No</th>
+<th>Özellik</th>
+<th>Yapılacak işlem</th>
+<th>Beklenen sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Registration &amp; Login</td>
+<td>Logout → Create an account → yeni kullanıcı adı ve e-posta, güçlü
+parola</td>
+<td>Yeni kullanıcı giriş yapar, Profile sayfasına gider</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Student Profile</td>
+<td>Alex → Profile &amp; availability → dersleri seç, discovery açık,
+Save</td>
+<td>Profil ve dersler kaydedilir</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Smart Matching</td>
+<td>Alex → Find partners</td>
+<td>Mina başlangıçta %100, Robin daha düşük; ortak dersi olmayanlar
+listelenmez</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Availability</td>
+<td>Profile → gün ve saat seç → Add time slot; aynı slotu yeniden
+ekle</td>
+<td>Tek kayıt tutulur; Remove ile silinir</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Study Requests</td>
+<td>Alex → Find partners → Mina → Send request. Mina → Study requests →
+Accept</td>
+<td>Alex’in isteği Accepted; bildirim oluşur</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Study Groups</td>
+<td>Alex → Study groups → Create a group → kurs, ad, kapasite gir</td>
+<td>Grup ve çalışma odası oluşur; Alex leader</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Group invitations</td>
+<td>Alex yeni grupta Members → Invite accepted study partner → Mina.
+Mina → Notifications → davet bildirimine tıkla → Join</td>
+<td>Mina gruplar sayfasında gruba yönlendirilir, Join ile üye olur</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Study Rooms</td>
+<td>Alex → Study groups → Database Revision → Open study room</td>
+<td>Üyeler, konu, sohbet, görevler, oturumlar ve kaynaklar görünür</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Group Voting</td>
+<td>Mina → Database Revision → Polls → demo seçeneğine oy ver</td>
+<td>Oy sayısı artar; ikinci oy gönderilemez</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Study Calendar</td>
+<td>Alex → Calendar &amp; goals → ay değiştir; Add exam ile yeni sınav
+ekle</td>
+<td>Sınav, görev ve grup toplantısı takvimde/agenda listesinde
+görünür</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Study Goals</td>
+<td>Alex → Calendar &amp; goals → Add goal → kurs, hedef dakika ve
+tarih</td>
+<td>Yeni hedef oluşur</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Progress Tracking</td>
+<td>Alex → Focus timer → Database Design + demo hedefi seç → 30 dakika
+manuel kaydet</td>
+<td>Demo hedef %50’den %100’e çıkar</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Pomodoro Timer</td>
+<td>Focus timer → Study minutes 1 → Start. 1 dakika dolunca course seç →
+Save study log. Take a break</td>
+<td>Sayaç çalışır, tamamlanan süre formda belirir; mola çalışma süresine
+eklenmez</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Resource Sharing</td>
+<td>Study room → Resources → Share a PDF or link → başlık ve geçerli PDF
+(≤5MB) veya https link</td>
+<td>Grup üyesi kaynağı görebilir; PDF üye olmayan kişiye sunulmaz</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Group chat (soru-cevap yerine)</td>
+<td>Mina → Database Revision → Chat → soru yaz. Alex aynı sekmeden
+cevaplar</td>
+<td>Mesajlar 4 sn içinde iki tarafta da görünür</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Group Task Board</td>
+<td>Alex → Tasks → Assign task → Mina. Mina durumunu In progress ve Done
+yapar</td>
+<td>Görev ilgili sütuna taşınır</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Attendance Tracking</td>
+<td>Alex → Sessions → demo geçmiş oturumu → Record attendance</td>
+<td>Üyelerin present/absent kayıtları kaydedilir; gelecek oturuma
+katılım yazılamaz</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Exam Countdown</td>
+<td>Alex → Calendar &amp; goals → Add exam → yarının tarihini gir</td>
+<td>1 day left görünür</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Notifications</td>
+<td>Mina → Notifications; Alex yeni poll/task/session oluşturur; Mina
+sayfayı yeniler</td>
+<td>Site içi bildirim ve 2 gün içindeki oturum hatırlatmaları görünür;
+Mark all as read çalışır</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Study Statistics</td>
+<td>Alex → Statistics &amp; badges</td>
+<td>Son 7 ve 30 gün toplamı, ders bazlı süreler ve grafikler
+görünür</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Achievement Badges</td>
+<td>Alex’in ilk logu zaten mevcut; yeni kullanıcı ilk logunu
+kaydeder</td>
+<td>First Step rozeti bir kez verilir; diğer 5 rozet koşula göre
+kazanılır</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Focus Mode</td>
+<td>Focus timer → Focus mode → Exit focus mode</td>
+<td>Menü gizlenir ve geri gelir</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Feedback System</td>
+<td>Mina geçmiş oturuma present işaretliyken → Leave feedback → rating
+1–5 ve yorum</td>
+<td>Değerlendirme kaydedilir; ortalama güncellenir</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Admin</td>
+<td>demo_admin ile /admin/ → Courses → Add</td>
+<td>Yetkili admin verileri yönetir; öğrenci admin’e giremez</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Access Control</td>
+<td>Robin grup üyesi değilken mevcut grup oda URL’sine git</td>
+<td>Gruplar sayfasına yönlendirilir (“katıl”); üye olmayan
+içerik/PDF/sohbet göremez</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Mobile</td>
+<td>F12 → device toolbar → iPhone gibi bir ekran seçin</td>
+<td>Üstte menü düğmesi çıkar; menü yandan açılır; sayfa yatay
+taşmaz</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Live notifications</td>
+<td>Mina → Polls → Create a poll. Alex herhangi bir sayfada bekler</td>
+<td>En geç 20 sn içinde Alex’in menüsündeki sayı artar ve sağ altta
+açılır bildirim çıkar</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Leaderboard</td>
+<td>Leaderboard → 7 days / All time, Everyone / My groups</td>
+<td>Dakikaya göre sıralama; Profile’da “show me on the leaderboard”
+kapatılırsa kullanıcı listeden çıkar</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Language</td>
+<td>Sol alttaki TR düğmesi</td>
+<td>Arayüz Türkçe olur; çıkış yapıp girince de Türkçe kalır; EN ile geri
+döner</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Dark mode</td>
+<td>Sol alttaki Theme düğmesi</td>
+<td>Koyu tema; sayfa yenilense de korunur</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Group CRUD</td>
+<td>Alex → Members → Group settings → kapasiteyi değiştir; Mina → Leave
+group; Alex → Make leader / Remove / Delete group</td>
+<td>Kapasite üye sayısından düşük olamaz; lider ayrılmadan önce
+liderliği devretmelidir; silme onay ister</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Edit &amp; delete</td>
+<td>Sessions/Tasks’ta Edit ve Delete; Calendar’da sınav/hedef Edit;
+Statistics’te log Delete; Requests’te Cancel</td>
+<td>Kayıtlar güncellenir/silinir; başkasının kaydını yalnızca lider
+silebilir</td>
+</tr>
+</tbody>
+</table>
+<h2 id="otomatik-testler">10. Otomatik testler</h2>
+<p>Sunucuyu Ctrl+C ile durdurun veya aynı DB ortam değişkenlerini
+ayarladığınız ikinci terminalde:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> test study</span></code></pre></div>
+<p>Django ayrı bir test veritabanı oluşturur (postgres kullanıcısının
+oluşturma yetkisi olmalı). Bu testler gerçek demo verilerini
+değiştirmez. Başarılı çalıştırmada <code>OK</code> beklenir. 18 test
+hazırlama ortamında hem PostgreSQL 16 hem SQLite üzerinde OK verdi.
+Testler sayfa render, matching, block, duplicate vote, yetki, goal,
+rozet, istek durumu ve sürüm 2’nin özelliklerini (bildirim akışı,
+liderlik tablosu, dil, tüm yeni CRUD işlemleri ve yetkileri) kapsar.
+PostgreSQL’e özel SQL dosyasını test DB’sine otomatik kurmaz; onun için
+sonraki SQL sorgularını ve manuel kontrolleri kullanın.</p>
+<h2 id="database-hocasına-göstereceğiniz-sorgular">11. Database hocasına
+göstereceğiniz sorgular</h2>
+<p>pgAdmin’de smartstudy_django → Query Tool →
+<code>database/03_queries.sql</code> dosyasını açın. Her sorguyu tek tek
+seçip F5’e basın. Sonucu aşağıdaki başlıkla SS alın: 1. Tables; 2.
+Students and Courses; 3. Common Courses; 4. Availability; 5. Voting
+Results; 6. Study Totals and Ranking; 7. Goal Progress; 8. Group Counts;
+9. Constraints and Indexes; 10. Attendance and Feedback; 11. Weekly
+Leaderboard; 12. Unread Notifications; 13. Partners; 14. Partner Space
+Activity; 15. Group Chat Activity; 16. Minutes by Study Type; 17. Focus
+Together Sessions. İlk demoda Alex’in hedefi %50, Mina ile iki ortak
+dersi ve üç ortak slotu vardır. Testlerden sonra bu değerler
+değişebilir.</p>
+<p>Tablo oluşturma SQL’i hocanız tarafından istenirse, migration
+çalıştıktan sonra:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> manage<span class="op">.</span><span class="fu">py</span> sqlmigrate study 0001 <span class="op">|</span> <span class="fu">Out-File</span> <span class="op">-</span>Encoding utf8 database<span class="op">/</span>generated_schema<span class="op">.</span><span class="fu">sql</span></span></code></pre></div>
+<p>Bu dosya inceleme/rapor içindir; oluşturulmuş veritabanında tekrar
+çalıştırmayın. Django’nun auth tabloları ayrı migration’lardan gelir.
+<code>docs/DATABASE.md</code> içinde ilişkiler ve normalizasyon
+açıklamaları bulunur.</p>
+<h2 id="hata-çözümleri">12. Hata çözümleri</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hata</th>
+<th>Çözüm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>py/python not recognized</td>
+<td>Python’u yükleyin, VS Code’u yeniden açın;
+<code>python --version</code> kontrol edin</td>
+</tr>
+<tr class="even">
+<td>manage.py not found</td>
+<td><code>Get-ChildItem</code> ile doğru klasörde olduğunuzu kontrol
+edin</td>
+</tr>
+<tr class="odd">
+<td>No module named django / psycopg</td>
+<td>Sanal ortam Python’u ile
+<code>-m pip install -r requirements.txt</code> çalıştırın</td>
+</tr>
+<tr class="even">
+<td>password authentication failed</td>
+<td>PowerShell DB_PASSWORD değerini pgAdmin’deki doğru PostgreSQL
+parolasıyla tekrar ayarlayın</td>
+</tr>
+<tr class="odd">
+<td>connection refused</td>
+<td>Windows Services → PostgreSQL hizmetini başlatın; portu kontrol
+edin</td>
+</tr>
+<tr class="even">
+<td>database does not exist</td>
+<td>pgAdmin’de smartstudy_django oluşturun; DB_NAME’i kontrol edin</td>
+</tr>
+<tr class="odd">
+<td>relation study_* does not exist</td>
+<td><code>makemigrations study</code> ve <code>migrate</code>
+çalıştırın; doğru DB’ye bağlı olun</td>
+</tr>
+<tr class="even">
+<td>Port 8000 already in use</td>
+<td><code>manage.py runserver 127.0.0.1:8001</code> ve tarayıcıda 8001
+kullanın</td>
+</tr>
+<tr class="odd">
+<td>No matches</td>
+<td>İki öğrenciye ortak ders, uygun müsaitlik, discovery açık; blok
+olmadığını kontrol edin</td>
+</tr>
+<tr class="even">
+<td>Cannot vote</td>
+<td>Grup üyeliği, poll deadline, daha önce oy verilip verilmediği
+kontrol edilmeli</td>
+</tr>
+<tr class="odd">
+<td>CSRF verification failed</td>
+<td>Sayfayı localhost üzerinde yenileyin, tekrar giriş yapın; iki hesap
+için ayrı browser profili kullanın</td>
+</tr>
+<tr class="even">
+<td>test DB creation denied</td>
+<td>Yerel postgres kullanıcı yetkisiyle test çalıştırın veya sadece
+geçici SQLite testi kullanın</td>
+</tr>
+</tbody>
+</table>
+<p>Sadece uygulama mantığını PostgreSQL olmadan geçici olarak kontrol
+etmek için <code>$env:USE_SQLITE='1'</code> ayarlayıp migrate ve
+seed_demo komutlarını çalıştırabilirsiniz. Bu veriler
+<code>db.sqlite3</code> içinde ayrı tutulur. PostgreSQL SQL dosyalarını
+SQLite ile çalıştırmayın. PostgreSQL’e geri dönmek için
+<code>Remove-Item Env:USE_SQLITE</code> çalıştırın. Database dersi için
+nihai test PostgreSQL üzerinde yapılmalıdır.</p>
+<h2 id="ekip-çalışması-ve-teslim">13. Ekip çalışması ve teslim</h2>
+<p>Bir ekip üyesi migration dosyasını oluşturup GitHub reposuna
+gönderir. Diğerleri repo kopyasında kendi <code>.venv</code> ve
+PostgreSQL veritabanını oluşturur. Projeyi GitHub’a yüklemek
+istiyorsanız önce <code>git init</code>, <code>git add .</code>,
+<code>git commit -m "Initial SmartStudy Django project"</code>
+çalıştırın; özel bir repository oluşturup GitHub’ın verdiği remote/push
+komutlarını kullanın. <code>.gitignore</code> parolalar, sanal ortam,
+SQLite ve yüklenen PDF’leri hariç tutar. Ortam değişkenleri terminale
+özel kalır. Ekipte gerçek kişisel dosya ve parola paylaşmayın.</p>
+<p>Rapor için ekran görüntüleri: Login, Register, Dashboard,
+Profile/Availability, Matching, Study Requests, Study Groups, Study
+Room, Chat, Voting, Calendar, Goals/Progress, Timer/Focus, Focus
+together, Resources, Tasks, Attendance/Feedback, Notifications,
+Statistics/Badges, Admin, mobil görünüm ve pgAdmin tablo/sorgu
+sonuçları. Proposal’ı <code>docs/PROPOSAL.md</code> dosyasından alın;
+ekip bilgilerini doldurun. Nihai raporda gerçekte alınmış sonuçları ve
+test hatalarını yazın, başarısız testleri başarı gibi göstermeyin.</p>
+<p>Yerel çalışma teslim için temel yöntemdir. Hocanız hosting isterse
+üretim ayarları, HTTPS, güvenli secret key, production WSGI server,
+private upload storage, email verification ve erişim politikası gerekir;
+bu paket internet üzerinde doğrudan yayınlanmaya hazır değildir.
+<code>runserver</code> üretim sunucusu değildir. Her şeyin çalıştığını
+ancak kendi ortamınızda test ettikten sonra söyleyebilirsiniz.</p>
+<h2 id="çeviriler-türkçe-ingilizce">14. Çeviriler (Türkçe /
+İngilizce)</h2>
+<p>Türkçe metinler <code>locale/tr/LC_MESSAGES/django.po</code>
+dosyasındadır; derlenmiş <code>django.mo</code> pakette hazırdır, ek
+kurulum gerekmez. Bir şablona yeni metin eklerseniz
+<code>{% translate 'Text' %}</code> kullanın. Çeviriyi güncellemek için
+GNU gettext gerekir (Windows’ta ayrıca kurulur):
+<code>python manage.py makemessages -l tr</code>, <code>.po</code>
+dosyasında <code>msgstr</code> satırını doldurun, sonra
+<code>python manage.py compilemessages</code>. gettext kurmak
+istemezseniz yeni metinler İngilizce görünür; site yine çalışır.</p>
+<h2 id="dosya-haritası-sürüm-2">15. Dosya haritası (sürüm 2)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dosya</th>
+<th>Görev</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>study/models.py</code></td>
+<td>25 model; yeni alanlar: <code>Poll.creator</code>,
+<code>Profile.language/on_leaderboard</code>,
+<code>created_at/joined_at</code> alanları</td>
+</tr>
+<tr class="even">
+<td><code>study/views.py</code></td>
+<td>Sayfalar, oda işlemleri (<code>TAB</code> sözlüğü hangi sekmeye
+dönüleceğini belirler), bildirim JSON ucu</td>
+</tr>
+<tr class="odd">
+<td><code>study/services.py</code></td>
+<td>Eşleşme puanı, <code>leaderboard()</code> (Window + DenseRank),
+rozetler, <code>notify()</code> (alıcının dilinde)</td>
+</tr>
+<tr class="even">
+<td><code>study/middleware.py</code></td>
+<td>Giriş yapan kullanıcının profilindeki dili etkinleştirir</td>
+</tr>
+<tr class="odd">
+<td><code>study/context_processors.py</code></td>
+<td>Menüdeki okunmamış bildirim sayısı</td>
+</tr>
+<tr class="even">
+<td><code>study/templatetags/ui.py</code></td>
+<td>SVG ikonlar ve avatar renkleri</td>
+</tr>
+<tr class="odd">
+<td><code>study/static/study/style.css</code></td>
+<td>Tasarım, açık/koyu tema değişkenleri, mobil kurallar</td>
+</tr>
+<tr class="even">
+<td><code>study/static/study/app.js</code></td>
+<td>Tema, mobil menü, sekmeler, silme onayı, canlı bildirimler</td>
+</tr>
+<tr class="odd">
+<td><code>study/static/study/timer.js</code></td>
+<td>Pomodoro halkası</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sürüm 2.1:</strong> Ekip kararıyla engelleme/şikayet ve grup
+sohbeti kaldırıldı (<code>0002_remove_block_report_message</code>
+migration’ı bu tabloları siler; eski kurulumlarda <code>migrate</code>
+çalıştırmanız yeterli). Grup odasının ilk sekmesi artık Genel bakış:
+sıradaki oturum, size atanmış görevler, açık oylamalar, son sorular ve
+kaynaklar.</p>
+<p><strong>Sürüm 2.2: Partner alanı ve sohbet.</strong> İki öğrenci
+partner olunca (istek kabul edilince) yalnızca ikisinin görebildiği bir
+<strong>partner alanı</strong> açılır: özel sohbet, çalışma buluşmaları
+(takvimde de görünür) ve ortak yapılacaklar listesi; sayfanın üstünde
+ortak dersler ve ikisinin de boş olduğu saatler yazar. Partnerlik her
+zaman iki kişiliktir: A hem B hem C ile partner olsa bile B ile C
+partner olmaz ve birbirlerinin alanını göremez (testle doğrulanır).
+Partneri kaldırmak o ikilinin alanını siler. Grup odalarına
+<strong>Sohbet</strong> sekmesi geri geldi; lider her mesajı, üyeler
+kendi mesajlarını silebilir. Sohbet bildirimleri sohbet başına tek
+bildirimle sınırlıdır. Yeni tablolar: <code>study_message</code>,
+<code>study_partnermessage</code>, <code>study_partnermeeting</code>,
+<code>study_partnertodo</code>
+(<code>0003_partner_space_and_chat</code>).</p>
+<p><strong>Sürüm 2.3: Birlikte odak.</strong> Grup odasında ve partner
+alanında <strong>Birlikte odak</strong> sekmesi var. Oturum başlatırken
+çalışma şekli seçilir: <strong>Birlikte çalışma</strong> (grup çalışması
+/ partner çalışması) seçilirse herkes <strong>tek ortak sayaçla</strong>
+çalışır; biri başlatınca, duraklatınca ya da mola bitince herkeste aynı
+anda değişir. <strong>Soru çözme</strong> ve <strong>Sessiz
+çalışma</strong> seçilirse herkes aynı oturumda ama <strong>kendi
+sayacıyla, bağımsız</strong> çalışır; diğerlerinin durumu görünür. Biten
+her blok, katılan herkes için <code>source='together'</code> olarak
+çalışma kaydına yazılır (istatistik, rozet, liderlik tablosu); erken
+ayrılınca çalışılan dakikalar yine kaydedilir. Sayaç sunucuda tutulur,
+kimse sayfayı açık tutmasa da blok doğru sayılır; aynı blok iki kez
+kaydedilmez. Yeni tablolar: <code>study_focussession</code>,
+<code>study_focusparticipant</code>
+(<code>0005_focus_together</code>).</p>
+<h2 id="postgresql-ile-çalıştırma-pgadminde-görmek-için">PostgreSQL ile
+çalıştırma (pgAdmin’de görmek için)</h2>
+<p><code>CALISTIR.bat</code> kolaylık için SQLite kullanır; veriler
+klasördeki <code>db.sqlite3</code> dosyasında durur ve pgAdmin’de
+görünmez. Proposal’da belirtildiği gibi PostgreSQL ile çalıştırmak
+için:</p>
+<ol type="1">
+<li>PostgreSQL servisinin açık olduğundan emin olun (pgAdmin’e
+girebiliyorsanız açıktır).</li>
+<li><strong><code>CALISTIR_POSTGRE.bat</code></strong> dosyasına çift
+tıklayın, PostgreSQL şifrenizi yazın (ekranda görünmez).</li>
+<li>İlk seferde <code>smartstudy_django</code> veritabanı otomatik
+oluşturulur, tablolar kurulur, <code>db.sqlite3</code> içindeki tüm
+veriler (kullanıcılar, gruplar, mesajlar, çalışma kayıtları)
+PostgreSQL’e taşınır ve <code>02_postgresql_features.sql</code> (view,
+fonksiyon, trigger) çalıştırılır. Sonraki açılışlarda sadece site
+açılır.</li>
+<li>pgAdmin’de: <em>Servers → PostgreSQL → Databases → smartstudy_django
+→ Schemas → public → Tables</em>. Tabloları görmek için gerekirse
+<em>Refresh</em> yapın. <code>03_queries.sql</code> sorguları <em>Query
+Tool</em> ile çalıştırılabilir.</li>
+</ol>
+<p>Ağda paylaşmak için <code>AGDA_PAYLAS_POSTGRE.bat</code> kullanılır.
+PostgreSQL’e geçtikten sonra hep <code>_POSTGRE</code> dosyalarını
+kullanın; <code>CALISTIR.bat</code> ayrı olan SQLite veritabanını
+açar.</p>
+<p><strong>Sürüm 2.4: 23 tablo.</strong> Tablo sayısı 31’den 23’e
+indirildi (<code>auth_user</code> + 22 <code>study_</code> tablosu),
+veriler kaybolmadan taşındı (<code>0006</code>–<code>0008</code>
+migration’ları). Partner sohbeti grup sohbetiyle aynı
+<code>study_message</code> tablosunda; partner buluşmaları ve birlikte
+odak oturumları <code>study_session</code>’da, odak katılımcıları
+<code>study_attendance</code>’ta; partner yapılacakları
+<code>study_task</code>’ta. Bu üç tablo “ya grup ya partnerlik”
+bilgisini tutar, CHECK kısıtı ikisinden tam birinin dolu olmasını
+zorunlu kılar. Grup odası konusu <code>study_studygroup.topic</code>
+sütunu oldu. Grup daveti artık bildirim olarak gider, davet edilen kişi
+gruba <strong>Katıl</strong> ile girer. <strong>Soru-cevap</strong>
+özelliği kaldırıldı; mevcut sorular ve cevaplar grup sohbetine mesaj
+olarak taşındı. Ayrıntı: <code>docs/DATABASE.md</code>.</p>
+</body>
+</html>

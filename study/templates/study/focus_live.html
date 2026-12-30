@@ -1,0 +1,38 @@
+{% extends 'study/base.html' %}{% load i18n ui static %}
+{% block title %}{% translate 'Focus together' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <div class="row" style="margin-bottom:10px"><a class="btn btn-ghost btn-sm" href="{{ back }}">‹ {{ place }}</a><span class="tag blue code">{{ s.course.code }}</span><span class="tag {% if s.synced %}marker{% endif %}">{{ s.get_kind_display }}</span></div>
+  <h1><span class="mark">{% translate 'Focus together' %}</span></h1>
+  <p>{% if s.synced %}{% translate 'One shared timer: start, pause and break happen for everyone at the same time.' %}{% else %}{% translate 'Same session, own timers: everyone starts and pauses their own timer.' %}{% endif %}</p>
+</div><button id="focus-mode" class="btn-ghost" type="button" data-on="{% translate 'Exit focus mode' %}" data-off="{% translate 'Focus mode' %}">{% translate 'Focus mode' %}</button></div>
+
+<div class="grid-2" data-live data-state="{% url 'focus_state' s.pk %}" data-action="{% url 'focus_live' s.pk %}"
+     data-l-work="{% translate 'Study block' %}" data-l-break="{% translate 'Break' %}" data-l-paused="{% translate 'paused' %}"
+     data-l-waiting="{% translate 'waiting to start' %}" data-l-left="{% translate 'left' %}" data-l-you="{% translate 'you' %}"
+     data-l-min="{% translate 'min' %}" data-l-ended="{% translate 'This focus session has ended.' %}" data-l-confirm-end="{% translate 'End the session for everyone? Studied minutes are saved.' %}"
+     data-back="{{ back }}">
+  <section class="panel timer">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="progress" id="ring-progress" cx="60" cy="60" r="52"/></svg>
+      <div class="readout"><div id="clock" aria-live="off">--:--</div><div id="phase"></div></div>
+    </div>
+    <div class="row" style="justify-content:center" data-controls>
+      <button type="button" data-act="join" hidden>{% translate 'Join session' %}</button>
+      <button type="button" data-act="start" hidden>{% translate 'Start' %}</button>
+      <button type="button" data-act="pause" class="btn-ghost" hidden>{% translate 'Pause' %}</button>
+      <button type="button" data-act="skip" class="btn-soft" hidden>{% translate 'Skip break' %}</button>
+    </div>
+    <p class="muted" data-hint></p>
+    <div class="row" style="justify-content:center">
+      <button type="button" data-act="leave" class="btn-ghost btn-sm" hidden>{% translate 'Leave session' %}</button>
+      <button type="button" data-act="end" class="btn-danger btn-sm" hidden>{% translate 'End session for everyone' %}</button>
+    </div>
+  </section>
+  <section class="panel log-panel">
+    <div class="panel-head"><h2>{% translate 'In this session' %}</h2><span class="tag mint" data-my-minutes></span></div>
+    <ul class="list" data-people></ul>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'study/focus_live.js' %}" defer></script>{% endblock %}

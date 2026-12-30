@@ -1,0 +1,30 @@
+{% extends 'study/base.html' %}{% load i18n ui %}
+{% block title %}{% translate 'Find partners' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <h1><span class="mark">{% translate 'Find study partners' %}</span></h1>
+  <p>{% translate 'Compatibility = shared courses (50%) + shared free hours (30%) + same study style (20%). Only students who opted in and share a course with you are listed.' %}</p>
+</div><a class="btn btn-ghost" href="{% url 'profile' %}">{% translate 'Edit my courses' %}</a></div>
+
+<div class="grid">
+{% for m in matches %}
+  <article class="panel match">
+    <div class="row">
+      <span class="avatar lg" style="--h: {{ m.person.username|hue }}">{{ m.person.username|initial }}</span>
+      <div class="grow"><h2>{{ m.person.username }}</h2><small>{{ m.profile.department|default:_("Student") }}{% if m.profile.year %} — {% blocktranslate with y=m.profile.year %}year {{ y }}{% endblocktranslate %}{% endif %}</small></div>
+      <div class="score-ring" style="--s: {{ m.score }}"><b>{{ m.score }}%</b></div>
+    </div>
+    <div class="row">{% for c in m.common_courses %}<span class="tag blue code">{{ c.code }}</span>{% endfor %}<span class="tag">{% blocktranslate count n=m.slots %}{{ n }} shared hour{% plural %}{{ n }} shared hours{% endblocktranslate %}</span><span class="tag">{{ m.profile.get_preference_display }}</span></div>
+    <form method="post" class="row">{% csrf_token %}<input type="hidden" name="id" value="{{ m.person.pk }}">
+      {% if not m.status %}<button name="action" value="send">{% icon 'send' %}{% translate 'Send study request' %}</button>
+      {% elif m.status == 'accepted' %}<span class="tag mint">{% icon 'check' %}{% translate 'Partners' %}</span><a class="btn btn-sm btn-soft" href="{% url 'partner_space' m.request_id %}">{% translate 'Open space' %}</a>
+      {% elif m.status == 'incoming' %}<a class="btn btn-sm" href="{% url 'requests' %}">{% translate 'Sent you a request: answer' %}</a>
+      {% elif m.status == 'pending' %}<span class="tag">{% translate 'Request pending' %}</span>
+      {% else %}<span class="tag coral">{% translate 'Declined' %}</span>{% endif %}
+    </form>
+  </article>
+{% empty %}
+  <section class="panel"><h2>{% translate 'No matches yet' %}</h2><p class="muted">{% translate 'Choose your courses, mark some free hours and turn on “show me in partner suggestions”.' %}</p><a class="btn" href="{% url 'profile' %}">{% translate 'Complete my profile' %}</a></section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,2196 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartStudy\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 15:20+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: SmartStudy team\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: study/forms.py:13
+msgid "Email"
+msgstr "E-posta"
+
+#: study/forms.py:21
+msgid "Email already registered."
+msgstr "Bu e-posta zaten kayıtlı."
+
+#: study/forms.py:26
+msgid "My courses"
+msgstr "Derslerim"
+
+#: study/forms.py:52
+msgid "Capacity cannot be lower than the current number of members."
+msgstr "Kapasite mevcut üye sayısından az olamaz."
+
+#: study/forms.py:70 study/forms.py:176
+msgid "End must be after start."
+msgstr "Bitiş, başlangıçtan sonra olmalı."
+
+#: study/forms.py:75
+msgid "Question"
+msgstr "Soru"
+
+#: study/forms.py:76
+msgid "Voting closes"
+msgstr "Oylama bitişi"
+
+#: study/forms.py:77
+msgid "Options"
+msgstr "Seçenekler"
+
+#: study/forms.py:78
+msgid "One option per line (2–8 options)."
+msgstr "Her satıra bir seçenek (2–8 seçenek)."
+
+#: study/forms.py:83
+msgid "Enter 2–8 different options, up to 150 characters each."
+msgstr "En fazla 150 karakterlik 2–8 farklı seçenek girin."
+
+#: study/forms.py:108
+msgid "Provide exactly one PDF or web link."
+msgstr "Ya bir PDF ya da bir web bağlantısı ekleyin (yalnızca biri)."
+
+#: study/forms.py:110
+msgid "Only HTTP(S) links are allowed."
+msgstr "Yalnızca HTTP(S) bağlantılarına izin verilir."
+
+#: study/forms.py:115
+msgid "Choose a PDF of at most 5 MB."
+msgstr "En fazla 5 MB boyutunda bir PDF seçin."
+
+#: study/forms.py:141
+msgid "No goal (optional)"
+msgstr "Hedef yok (isteğe bağlı)"
+
+#: study/forms.py:142
+msgid ""
+"Pick a goal to add these minutes to its progress. It must be for the same "
+"course."
+msgstr ""
+"Bu dakikaların ilerlemesine ekleneceği hedefi seç. Hedef aynı derse ait "
+"olmalı."
+
+#: study/forms.py:147
+msgid "Goal and course must match."
+msgstr "Hedef ve ders aynı olmalı."
+
+#: study/forms.py:163
+msgid "what will you study?"
+msgstr "ne çalışacaksınız?"
+
+#: study/forms.py:163
+msgid "when"
+msgstr "ne zaman"
+
+#: study/forms.py:163
+msgid "until"
+msgstr "bitiş"
+
+#: study/forms.py:185
+msgid "to-do"
+msgstr "yapılacak"
+
+#: study/models.py:7
+msgid "Monday"
+msgstr "Pazartesi"
+
+#: study/models.py:7
+msgid "Tuesday"
+msgstr "Salı"
+
+#: study/models.py:7
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+#: study/models.py:7
+msgid "Thursday"
+msgstr "Perşembe"
+
+#: study/models.py:8
+msgid "Friday"
+msgstr "Cuma"
+
+#: study/models.py:8
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#: study/models.py:8
+msgid "Sunday"
+msgstr "Pazar"
+
+#: study/models.py:10
+msgid "Pending"
+msgstr "Bekliyor"
+
+#: study/models.py:10
+msgid "Accepted"
+msgstr "Kabul edildi"
+
+#: study/models.py:10 study/templates/study/partners.html:23
+msgid "Declined"
+msgstr "Reddedildi"
+
+#: study/models.py:14
+msgid "course code"
+msgstr "ders kodu"
+
+#: study/models.py:15
+msgid "course name"
+msgstr "ders adı"
+
+#: study/models.py:25
+msgid "Group study"
+msgstr "Grup çalışması"
+
+#: study/models.py:25
+msgid "Quiet study"
+msgstr "Sessiz çalışma"
+
+#: study/models.py:25
+msgid "Problem solving"
+msgstr "Soru çözme"
+
+#: study/models.py:28
+msgid "department"
+msgstr "bölüm"
+
+#: study/models.py:29
+msgid "year"
+msgstr "sınıf"
+
+#: study/models.py:30
+msgid "study preference"
+msgstr "çalışma tercihi"
+
+#: study/models.py:31
+msgid "show me in partner suggestions"
+msgstr "beni partner önerilerinde göster"
+
+#: study/models.py:32
+msgid "show me on the leaderboard"
+msgstr "beni liderlik tablosunda göster"
+
+#: study/models.py:33
+msgid "language"
+msgstr "dil"
+
+#: study/models.py:34
+msgid "courses"
+msgstr "dersler"
+
+#: study/models.py:50 study/templates/study/planner.html:31
+msgid "day"
+msgid_plural "days"
+msgstr[0] "gün"
+msgstr[1] "gün"
+
+#: study/models.py:51
+msgid "hour"
+msgstr "saat"
+
+#: study/models.py:74 study/models.py:129 study/models.py:193
+#: study/models.py:200 study/models.py:239
+msgid "course"
+msgstr "ders"
+
+#: study/models.py:76
+msgid "group name"
+msgstr "grup adı"
+
+#: study/models.py:77
+msgid "description"
+msgstr "açıklama"
+
+#: study/models.py:78
+msgid "capacity"
+msgstr "kapasite"
+
+#: study/models.py:79
+msgid "study topic"
+msgstr "çalışma konusu"
+
+#: study/models.py:86 study/templates/study/room.html:191
+msgid "Leader"
+msgstr "Lider"
+
+#: study/models.py:86 study/templates/study/groups.html:23
+msgid "Member"
+msgstr "Üye"
+
+#: study/models.py:102 study/templates/study/focus.html:11
+#: study/templates/study/focus.html:16
+#: study/templates/study/focus_live.html:11
+msgid "Study block"
+msgstr "Çalışma bloğu"
+
+#: study/models.py:102 study/templates/study/focus.html:11
+#: study/templates/study/focus_live.html:11
+msgid "Break"
+msgstr "Mola"
+
+#: study/models.py:120
+msgid "Planned session"
+msgstr "Planlı oturum"
+
+#: study/models.py:120
+msgid "Study together (one shared timer)"
+msgstr "Birlikte çalışma (ortak sayaç)"
+
+#: study/models.py:121
+msgid "Problem solving (own timers)"
+msgstr "Soru çözme (herkes kendi sayacıyla)"
+
+#: study/models.py:121
+msgid "Quiet study (own timers)"
+msgstr "Sessiz çalışma (herkes kendi sayacıyla)"
+
+#: study/models.py:124
+msgid "how will you study?"
+msgstr "nasıl çalışacaksınız?"
+
+#: study/models.py:125 study/models.py:194 study/models.py:201
+#: study/models.py:218 study/models.py:230
+msgid "title"
+msgstr "başlık"
+
+#: study/models.py:126
+msgid "start"
+msgstr "başlangıç"
+
+#: study/models.py:127
+msgid "end"
+msgstr "bitiş"
+
+#: study/models.py:128
+msgid "where (place or online link)"
+msgstr "nerede (yer veya çevrimiçi bağlantı)"
+
+#: study/models.py:130
+msgid "study minutes"
+msgstr "çalışma dakikası"
+
+#: study/models.py:131
+msgid "break minutes"
+msgstr "mola dakikası"
+
+#: study/models.py:195
+msgid "date"
+msgstr "tarih"
+
+#: study/models.py:202
+msgid "target minutes"
+msgstr "hedef dakika"
+
+#: study/models.py:203
+msgid "deadline"
+msgstr "son tarih"
+
+#: study/models.py:214
+msgid "To do"
+msgstr "Yapılacak"
+
+#: study/models.py:214
+msgid "In progress"
+msgstr "Devam ediyor"
+
+#: study/models.py:214
+msgid "Done"
+msgstr "Bitti"
+
+#: study/models.py:217
+msgid "assignee"
+msgstr "sorumlu"
+
+#: study/models.py:219
+msgid "due date"
+msgstr "teslim tarihi"
+
+#: study/models.py:231
+msgid "web link"
+msgstr "web bağlantısı"
+
+#: study/models.py:232
+msgid "PDF file"
+msgstr "PDF dosyası"
+
+#: study/models.py:237
+msgid "Manual"
+msgstr "Elle"
+
+#: study/models.py:237 study/templates/study/_focus_tab.html:3
+#: study/templates/study/focus_live.html:2
+#: study/templates/study/focus_live.html:6
+#: study/templates/study/partner_space.html:26
+#: study/templates/study/room.html:23
+msgid "Focus together"
+msgstr "Birlikte odak"
+
+#: study/models.py:240
+msgid "goal"
+msgstr "hedef"
+
+#: study/models.py:241
+msgid "minutes"
+msgstr "dakika"
+
+#: study/models.py:282
+msgid "rating (1–5)"
+msgstr "puan (1–5)"
+
+#: study/models.py:283
+msgid "comment"
+msgstr "yorum"
+
+#: study/models.py:297
+msgid "message"
+msgstr "mesaj"
+
+#: study/services.py:119
+msgid "First Step"
+msgstr "İlk Adım"
+
+#: study/services.py:119
+msgid "Record your first study log."
+msgstr "İlk çalışma kaydını oluştur."
+
+#: study/services.py:120
+msgid "Focus Master"
+msgstr "Odak Ustası"
+
+#: study/services.py:120
+msgid "Complete 10 Pomodoro logs."
+msgstr "10 Pomodoro kaydı tamamla."
+
+#: study/services.py:121
+msgid "Team Player"
+msgstr "Takım Oyuncusu"
+
+#: study/services.py:121
+msgid "Attend 5 study sessions."
+msgstr "5 çalışma oturumuna katıl."
+
+#: study/services.py:122
+msgid "Goal Achiever"
+msgstr "Hedef Avcısı"
+
+#: study/services.py:122
+msgid "Complete 5 study goals."
+msgstr "5 çalışma hedefini tamamla."
+
+#: study/services.py:123
+msgid "Knowledge Sharer"
+msgstr "Bilgi Paylaşımcısı"
+
+#: study/services.py:123
+msgid "Share 5 resources."
+msgstr "5 kaynak paylaş."
+
+#: study/services.py:124
+msgid "Study Buddy"
+msgstr "Çalışma Arkadaşı"
+
+#: study/services.py:124
+msgid "Finish 5 focus blocks together with others."
+msgstr "Başkalarıyla birlikte 5 odak bloğu tamamla."
+
+#: study/services.py:142
+#, python-format
+msgid "Badge earned: %(badge)s"
+msgstr "Rozet kazandın: %(badge)s"
+
+#: study/templates/study/_auth.html:4 study/templates/study/base.html:54
+msgid "Switch light or dark theme"
+msgstr "Açık / koyu tema"
+
+#: study/templates/study/_auth.html:10
+msgid "Study smarter, together."
+msgstr "Birlikte, daha akıllı çalış."
+
+#: study/templates/study/_auth.html:12
+msgid "Meet classmates who take your courses and are free when you are."
+msgstr ""
+"Aynı dersleri alan ve seninle aynı saatlerde boş olan arkadaşlarını bul."
+
+#: study/templates/study/_auth.html:13
+msgid "Plan sessions, vote on topics and share notes in your group room."
+msgstr "Grup odanda oturum planla, konu oyla ve not paylaş."
+
+#: study/templates/study/_auth.html:14
+msgid "Focus with Pomodoro, set goals and see your progress grow."
+msgstr "Pomodoro ile odaklan, hedef koy ve ilerlemeni izle."
+
+#: study/templates/study/_chat.html:2
+#: study/templates/study/notifications.html:34
+#: study/templates/study/partner_space.html:70
+#: study/templates/study/room.html:83 study/templates/study/room.html:118
+#: study/templates/study/room.html:161 study/templates/study/room.html:178
+#: study/templates/study/statistics.html:38
+msgid "Delete"
+msgstr "Sil"
+
+#: study/templates/study/_chat.html:2
+msgid "Delete this message?"
+msgstr "Bu mesaj silinsin mi?"
+
+#: study/templates/study/_chat.html:3
+#| msgid "Pending"
+msgid "sending…"
+msgstr "gönderiliyor…"
+
+#: study/templates/study/_chat.html:4
+msgid "The message could not be sent. Try again."
+msgstr "Mesaj gönderilemedi. Tekrar dene."
+
+#: study/templates/study/_chat.html:5
+msgid "No connection to the site. Your message is still in the box."
+msgstr "Siteye bağlanılamadı. Mesajın kutuda duruyor."
+
+#: study/templates/study/_chat.html:6
+msgid "Your session has expired. Reload the page (F5) and send again."
+msgstr "Oturumun yenilenmiş. Sayfayı yenile (F5) ve tekrar gönder."
+
+#: study/templates/study/_chat.html:7
+msgid "Turn on JavaScript to use the chat."
+msgstr "Sohbeti kullanmak için JavaScript’i aç."
+
+#: study/templates/study/_chat.html:9
+msgid "Message"
+msgstr "Mesaj"
+
+#: study/templates/study/_chat.html:10
+msgid "Write a message… (Enter to send)"
+msgstr "Mesaj yaz… (göndermek için Enter)"
+
+#: study/templates/study/_chat.html:11
+msgid "Send"
+msgstr "Gönder"
+
+#: study/templates/study/_focus_tab.html:6
+#: study/templates/study/partner_space.html:26
+#: study/templates/study/room.html:23
+msgid "Live"
+msgstr "Canlı"
+
+#: study/templates/study/_focus_tab.html:7
+#: study/templates/study/dashboard.html:67
+#: study/templates/study/focus_live.html:13
+#: study/templates/study/leaderboard.html:27
+#: study/templates/study/statistics.html:22
+#: study/templates/study/statistics.html:37
+msgid "min"
+msgstr "dk"
+
+#: study/templates/study/_focus_tab.html:7
+#, python-format
+msgid "started by %(name)s"
+msgstr "başlatan: %(name)s"
+
+#: study/templates/study/_focus_tab.html:8
+#: study/templates/study/groups.html:31
+msgid "Join"
+msgstr "Katıl"
+
+#: study/templates/study/_focus_tab.html:15
+#: study/templates/study/planner.html:36 study/templates/study/planner.html:57
+msgid "Course"
+msgstr "Ders"
+
+#: study/templates/study/_focus_tab.html:16
+#: study/templates/study/focus.html:25
+msgid "Study minutes"
+msgstr "Çalışma dakikası"
+
+#: study/templates/study/_focus_tab.html:17
+#: study/templates/study/focus.html:26
+msgid "Break minutes"
+msgstr "Mola dakikası"
+
+#: study/templates/study/_focus_tab.html:19
+msgid "Start focus session"
+msgstr "Odak oturumu başlat"
+
+#: study/templates/study/_focus_tab.html:24
+msgid "How it works"
+msgstr "Nasıl çalışır?"
+
+#: study/templates/study/_focus_tab.html:26 study/templates/study/base.html:36
+msgid "Together"
+msgstr "Birlikte"
+
+#: study/templates/study/_focus_tab.html:26
+msgid ""
+"Group study: everyone follows one shared timer. When someone starts or "
+"pauses it, it changes for everyone."
+msgstr ""
+"Grup çalışması: herkes tek bir ortak sayaçla çalışır. Biri başlatınca ya da "
+"duraklatınca herkeste değişir."
+
+#: study/templates/study/_focus_tab.html:26
+msgid ""
+"Partner study: you both follow one shared timer. When one of you starts or "
+"pauses it, it changes for both."
+msgstr ""
+"Partner çalışması: ikiniz tek bir ortak sayaçla çalışırsınız. Biriniz "
+"başlatınca ya da duraklatınca ikinizde de değişir."
+
+#: study/templates/study/_focus_tab.html:27
+msgid "Own timers"
+msgstr "Kendi sayacı"
+
+#: study/templates/study/_focus_tab.html:27
+msgid ""
+"Problem solving and quiet study: everyone is in the same session but runs "
+"their own timer, at their own pace. You can still see how the others are "
+"doing."
+msgstr ""
+"Soru çözme ve sessiz çalışma: herkes aynı oturumdadır ama kendi sayacını "
+"kendi hızında çalıştırır. Diğerlerinin durumunu yine görebilirsin."
+
+#: study/templates/study/_focus_tab.html:28
+msgid "Saved"
+msgstr "Kaydedilir"
+
+#: study/templates/study/_focus_tab.html:28
+msgid ""
+"Every finished block is added to each person’s statistics and the "
+"leaderboard. Leaving early still counts the minutes you studied."
+msgstr ""
+"Biten her blok herkesin istatistiklerine ve liderlik tablosuna eklenir. "
+"Erken ayrılsan bile çalıştığın dakikalar sayılır."
+
+#: study/templates/study/base.html:26
+msgid "Open menu"
+msgstr "Menüyü aç"
+
+#: study/templates/study/base.html:28 study/templates/study/base.html:35
+#: study/templates/study/notifications.html:2
+#: study/templates/study/notifications.html:4
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#: study/templates/study/base.html:33
+msgid "Main menu"
+msgstr "Ana menü"
+
+#: study/templates/study/base.html:34 study/templates/study/dashboard.html:2
+msgid "Dashboard"
+msgstr "Ana sayfa"
+
+#: study/templates/study/base.html:37 study/templates/study/dashboard.html:11
+#: study/templates/study/dashboard.html:84
+#: study/templates/study/partners.html:2
+#: study/templates/study/requests.html:30 study/templates/study/room.html:205
+msgid "Find partners"
+msgstr "Partner bul"
+
+#: study/templates/study/base.html:38 study/templates/study/requests.html:2
+#: study/templates/study/requests.html:4
+msgid "Requests & invites"
+msgstr "İstekler ve davetler"
+
+#: study/templates/study/base.html:39 study/templates/study/groups.html:2
+#: study/templates/study/groups.html:5
+msgid "Study groups"
+msgstr "Çalışma grupları"
+
+#: study/templates/study/base.html:40 study/templates/study/dashboard.html:64
+#: study/templates/study/leaderboard.html:2
+#: study/templates/study/leaderboard.html:5
+#: study/templates/study/statistics.html:5
+msgid "Leaderboard"
+msgstr "Liderlik tablosu"
+
+#: study/templates/study/base.html:41
+msgid "On my own"
+msgstr "Kendi başıma"
+
+#: study/templates/study/base.html:42 study/templates/study/focus.html:2
+#: study/templates/study/focus.html:5
+#: study/templates/study/partner_space.html:11
+#: study/templates/study/room.html:11
+msgid "Focus timer"
+msgstr "Odak sayacı"
+
+#: study/templates/study/base.html:43 study/templates/study/planner.html:2
+#: study/templates/study/planner.html:5
+msgid "Calendar & goals"
+msgstr "Takvim ve hedefler"
+
+#: study/templates/study/base.html:44 study/templates/study/statistics.html:2
+#: study/templates/study/statistics.html:4
+msgid "Statistics & badges"
+msgstr "İstatistik ve rozetler"
+
+#: study/templates/study/base.html:45 study/templates/study/profile.html:2
+#: study/templates/study/profile.html:5
+msgid "Profile & availability"
+msgstr "Profil ve müsaitlik"
+
+#: study/templates/study/base.html:46
+msgid "Admin panel"
+msgstr "Yönetim paneli"
+
+#: study/templates/study/base.html:51
+#: study/templates/study/leaderboard.html:33
+#: study/templates/study/partners.html:14
+msgid "Student"
+msgstr "Öğrenci"
+
+#: study/templates/study/base.html:54
+msgid "Theme"
+msgstr "Tema"
+
+#: study/templates/study/base.html:57
+msgid "Log out"
+msgstr "Çıkış yap"
+
+#: study/templates/study/base.html:64
+msgid "study smarter, together."
+msgstr "birlikte, daha akıllı çalış."
+
+#: study/templates/study/base.html:68 study/templates/study/room.html:82
+msgid "Open"
+msgstr "Aç"
+
+#: study/templates/study/dashboard.html:6
+#, python-format
+msgid "Hi, %(name)s"
+msgstr "Merhaba, %(name)s"
+
+#: study/templates/study/dashboard.html:7
+#, python-format
+msgid "Your next session is “%(title)s” on %(time)s."
+msgstr "Sıradaki oturumun: “%(title)s”, %(time)s."
+
+#: study/templates/study/dashboard.html:7
+msgid "No sessions planned yet. A focus block is a good start."
+msgstr "Henüz planlı oturum yok. Bir odak bloğu iyi bir başlangıç olur."
+
+#: study/templates/study/dashboard.html:10
+#: study/templates/study/leaderboard.html:42
+msgid "Start focusing"
+msgstr "Odaklanmaya başla"
+
+#: study/templates/study/dashboard.html:16
+msgid "minutes studied in the last 7 days"
+msgstr "son 7 günde çalışılan dakika"
+
+#: study/templates/study/dashboard.html:17
+msgid "study groups"
+msgstr "çalışma grubu"
+
+#: study/templates/study/dashboard.html:18
+msgid "place on this week’s leaderboard"
+msgstr "bu haftaki sıralaman"
+
+#: study/templates/study/dashboard.html:19
+msgid "badges earned"
+msgstr "kazanılan rozet"
+
+#: study/templates/study/dashboard.html:25
+msgid "This week"
+msgstr "Bu hafta"
+
+#: study/templates/study/dashboard.html:25
+msgid "All statistics"
+msgstr "Tüm istatistikler"
+
+#: study/templates/study/dashboard.html:26
+#: study/templates/study/statistics.html:16
+msgid "Minutes studied per day"
+msgstr "Günlük çalışma dakikası"
+
+#: study/templates/study/dashboard.html:32
+msgid "Coming up"
+msgstr "Yaklaşanlar"
+
+#: study/templates/study/dashboard.html:32
+msgid "Open calendar"
+msgstr "Takvimi aç"
+
+#: study/templates/study/dashboard.html:37
+#: study/templates/study/planner.html:70
+msgid "Session"
+msgstr "Oturum"
+
+#: study/templates/study/dashboard.html:42
+#, python-format
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "%(days)s gün kaldı"
+msgstr[1] "%(days)s gün kaldı"
+
+#: study/templates/study/dashboard.html:47
+#: study/templates/study/planner.html:15 study/templates/study/planner.html:70
+msgid "Partner meeting"
+msgstr "Partner buluşması"
+
+#: study/templates/study/dashboard.html:49
+msgid "Nothing scheduled."
+msgstr "Planlanmış bir şey yok."
+
+#: study/templates/study/dashboard.html:49
+#: study/templates/study/planner.html:28
+msgid "Add an exam"
+msgstr "Sınav ekle"
+
+#: study/templates/study/dashboard.html:54
+msgid "My tasks"
+msgstr "Görevlerim"
+
+#: study/templates/study/dashboard.html:57
+msgid "No open tasks. Nice."
+msgstr "Açık görevin yok. Harika."
+
+#: study/templates/study/dashboard.html:64
+msgid "See all"
+msgstr "Tümünü gör"
+
+#: study/templates/study/dashboard.html:65
+#, python-format
+msgid "You studied %(m)s minutes this week."
+msgstr "Bu hafta %(m)s dakika çalıştın."
+
+#: study/templates/study/dashboard.html:68
+msgid "Nobody has logged study time this week yet."
+msgstr "Bu hafta henüz kimse çalışma süresi kaydetmedi."
+
+#: study/templates/study/dashboard.html:73
+msgid "Goals"
+msgstr "Hedefler"
+
+#: study/templates/study/dashboard.html:73
+#: study/templates/study/dashboard.html:81
+msgid "Manage"
+msgstr "Yönet"
+
+#: study/templates/study/dashboard.html:76
+msgid "Set a goal to track your progress."
+msgstr "İlerlemeni izlemek için bir hedef koy."
+
+#: study/templates/study/dashboard.html:81
+#: study/templates/study/requests.html:23
+msgid "My study partners"
+msgstr "Çalışma partnerlerim"
+
+#: study/templates/study/dashboard.html:83
+#: study/templates/study/partners.html:20
+#: study/templates/study/requests.html:27
+msgid "Open space"
+msgstr "Alanı aç"
+
+#: study/templates/study/dashboard.html:84
+#: study/templates/study/requests.html:30
+msgid "No partners yet."
+msgstr "Henüz partnerin yok."
+
+#: study/templates/study/dashboard.html:89
+#: study/templates/study/leaderboard.html:16
+msgid "My groups"
+msgstr "Gruplarım"
+
+#: study/templates/study/dashboard.html:89
+msgid "Browse"
+msgstr "Göz at"
+
+#: study/templates/study/dashboard.html:92
+msgid "You are not in a group yet."
+msgstr "Henüz bir grupta değilsin."
+
+#: study/templates/study/dashboard.html:92
+msgid "Find one"
+msgstr "Grup bul"
+
+#: study/templates/study/focus.html:6
+#, python-format
+msgid ""
+"Work in focused blocks with short breaks. You have studied %(today)s minutes"
+" today."
+msgstr ""
+"Kısa molalarla odaklı bloklar halinde çalış. Bugün %(today)s dakika "
+"çalıştın."
+
+#: study/templates/study/focus.html:7 study/templates/study/focus_live.html:8
+msgid "Exit focus mode"
+msgstr "Odak modundan çık"
+
+#: study/templates/study/focus.html:7 study/templates/study/focus_live.html:8
+msgid "Focus mode"
+msgstr "Odak modu"
+
+#: study/templates/study/focus.html:12
+msgid "Block complete! Pick a course below and save it."
+msgstr "Blok tamamlandı! Aşağıdan dersi seç ve kaydet."
+
+#: study/templates/study/focus.html:13
+msgid "Break is over. Start another block when you are ready."
+msgstr "Mola bitti. Hazır olduğunda yeni bir blok başlat."
+
+#: study/templates/study/focus.html:19
+#: study/templates/study/focus_live.html:22
+#: study/templates/study/room.html:115
+msgid "Start"
+msgstr "Başlat"
+
+#: study/templates/study/focus.html:20
+#: study/templates/study/focus_live.html:23
+msgid "Pause"
+msgstr "Duraklat"
+
+#: study/templates/study/focus.html:21
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: study/templates/study/focus.html:22
+msgid "Take a break"
+msgstr "Mola ver"
+
+#: study/templates/study/focus.html:28
+msgid "Breaks are not counted as study time."
+msgstr "Molalar çalışma süresine sayılmaz."
+
+#: study/templates/study/focus.html:32
+msgid "Save study time"
+msgstr "Çalışma süresini kaydet"
+
+#: study/templates/study/focus.html:33
+msgid ""
+"You have no goals yet, so the goal list is empty. You can still save your "
+"time."
+msgstr ""
+"Henüz hedefin olmadığı için hedef listesi boş. Süreni yine de "
+"kaydedebilirsin."
+
+#: study/templates/study/focus.html:33 study/templates/study/planner.html:47
+msgid "Add a goal"
+msgstr "Hedef ekle"
+
+#: study/templates/study/focus.html:34
+msgid "Save study log"
+msgstr "Süreyi kaydet"
+
+#: study/templates/study/focus.html:35
+msgid ""
+"When a block finishes its minutes are filled in for you. You can also log "
+"time you studied elsewhere."
+msgstr ""
+"Blok bitince dakikalar otomatik doldurulur. Başka yerde çalıştığın süreyi de"
+" elle girebilirsin."
+
+#: study/templates/study/focus_live.html:7
+msgid ""
+"One shared timer: start, pause and break happen for everyone at the same "
+"time."
+msgstr ""
+"Tek ortak sayaç: başlatma, duraklatma ve mola herkes için aynı anda olur."
+
+#: study/templates/study/focus_live.html:7
+msgid "Same session, own timers: everyone starts and pauses their own timer."
+msgstr ""
+"Aynı oturum, ayrı sayaçlar: herkes kendi sayacını başlatır ve duraklatır."
+
+#: study/templates/study/focus_live.html:11
+msgid "paused"
+msgstr "duraklatıldı"
+
+#: study/templates/study/focus_live.html:12
+msgid "waiting to start"
+msgstr "başlamayı bekliyor"
+
+#: study/templates/study/focus_live.html:12
+msgid "left"
+msgstr "ayrıldı"
+
+#: study/templates/study/focus_live.html:12
+#: study/templates/study/leaderboard.html:36
+#: study/templates/study/room.html:190
+msgid "you"
+msgstr "sen"
+
+#: study/templates/study/focus_live.html:13
+msgid "This focus session has ended."
+msgstr "Bu odak oturumu bitti."
+
+#: study/templates/study/focus_live.html:13
+msgid "End the session for everyone? Studied minutes are saved."
+msgstr "Oturum herkes için bitirilsin mi? Çalışılan dakikalar kaydedilir."
+
+#: study/templates/study/focus_live.html:21
+msgid "Join session"
+msgstr "Oturuma katıl"
+
+#: study/templates/study/focus_live.html:24
+msgid "Skip break"
+msgstr "Molayı geç"
+
+#: study/templates/study/focus_live.html:28
+msgid "Leave session"
+msgstr "Oturumdan ayrıl"
+
+#: study/templates/study/focus_live.html:29
+msgid "End session for everyone"
+msgstr "Oturumu herkes için bitir"
+
+#: study/templates/study/focus_live.html:33
+msgid "In this session"
+msgstr "Bu oturumdakiler"
+
+#: study/templates/study/groups.html:6
+msgid ""
+"Join a group for one of your courses or start your own. Each group gets a "
+"room with chat, polls, sessions, focus together, tasks and resources."
+msgstr ""
+"Derslerinden biri için bir gruba katıl ya da kendi grubunu kur. Her grubun "
+"sohbet, oylama, oturum, birlikte odak, görev ve kaynak içeren bir odası "
+"olur."
+
+#: study/templates/study/groups.html:11
+msgid "Search groups"
+msgstr "Grup ara"
+
+#: study/templates/study/groups.html:12
+msgid "Search by group, course name or code"
+msgstr "Grup, ders adı veya koduyla ara"
+
+#: study/templates/study/groups.html:13
+msgid "Search"
+msgstr "Ara"
+
+#: study/templates/study/groups.html:15
+msgid "Start a new group"
+msgstr "Yeni grup kur"
+
+#: study/templates/study/groups.html:16
+msgid "Create group"
+msgstr "Grubu oluştur"
+
+#: study/templates/study/groups.html:28
+#, python-format
+msgid "%(n)s of %(c)s places taken"
+msgstr "%(c)s yerin %(n)s tanesi dolu"
+
+#: study/templates/study/groups.html:30
+msgid "Open room"
+msgstr "Odayı aç"
+
+#: study/templates/study/groups.html:31
+msgid "Full"
+msgstr "Dolu"
+
+#: study/templates/study/groups.html:35
+msgid "No groups found"
+msgstr "Grup bulunamadı"
+
+#: study/templates/study/groups.html:35
+msgid "Try another search or start the first group for your course."
+msgstr "Başka bir arama dene ya da dersin için ilk grubu sen kur."
+
+#: study/templates/study/leaderboard.html:6
+msgid ""
+"Ranked by minutes logged with the focus timer or by hand. Students can hide "
+"themselves in their profile."
+msgstr ""
+"Odak sayacıyla veya elle kaydedilen dakikalara göre sıralanır. Öğrenciler "
+"profillerinden kendilerini gizleyebilir."
+
+#: study/templates/study/leaderboard.html:9
+msgid "Period"
+msgstr "Dönem"
+
+#: study/templates/study/leaderboard.html:10
+msgid "7 days"
+msgstr "7 gün"
+
+#: study/templates/study/leaderboard.html:11
+msgid "30 days"
+msgstr "30 gün"
+
+#: study/templates/study/leaderboard.html:12
+msgid "All time"
+msgstr "Tüm zamanlar"
+
+#: study/templates/study/leaderboard.html:14
+msgid "Who"
+msgstr "Kimler"
+
+#: study/templates/study/leaderboard.html:15
+msgid "Everyone"
+msgstr "Herkes"
+
+#: study/templates/study/leaderboard.html:20
+msgid "You are hidden from the leaderboard."
+msgstr "Liderlik tablosunda gizlisin."
+
+#: study/templates/study/leaderboard.html:20
+msgid "Change in profile"
+msgstr "Profilden değiştir"
+
+#: study/templates/study/leaderboard.html:33
+msgid "Logs"
+msgstr "Kayıt"
+
+#: study/templates/study/leaderboard.html:33
+#: study/templates/study/statistics.html:28
+msgid "Badges"
+msgstr "Rozetler"
+
+#: study/templates/study/leaderboard.html:33
+msgid "Minutes"
+msgstr "Dakika"
+
+#: study/templates/study/leaderboard.html:42
+msgid "No study time logged for this period"
+msgstr "Bu dönemde çalışma süresi kaydedilmedi"
+
+#: study/templates/study/leaderboard.html:42
+msgid "Finish a focus block to put your name on the board."
+msgstr "Adını tabloya yazdırmak için bir odak bloğu bitir."
+
+#: study/templates/study/login.html:2 study/templates/study/login.html:11
+#: study/templates/study/register.html:10
+msgid "Log in"
+msgstr "Giriş yap"
+
+#: study/templates/study/login.html:4
+msgid "Welcome back"
+msgstr "Tekrar hoş geldin"
+
+#: study/templates/study/login.html:5
+msgid "Log in to see your groups, sessions and goals."
+msgstr "Grupların, oturumların ve hedeflerin için giriş yap."
+
+#: study/templates/study/login.html:7
+msgid "Your username and password did not match. Try again."
+msgstr "Kullanıcı adı ve parola eşleşmedi. Tekrar dene."
+
+#: study/templates/study/login.html:8
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+#: study/templates/study/login.html:9
+msgid "Password"
+msgstr "Parola"
+
+#: study/templates/study/login.html:13
+msgid "New here?"
+msgstr "Yeni misin?"
+
+#: study/templates/study/login.html:13 study/templates/study/register.html:2
+#: study/templates/study/register.html:4
+msgid "Create an account"
+msgstr "Hesap oluştur"
+
+#: study/templates/study/notifications.html:5
+msgid "New notifications appear here and as a pop-up while you use the site."
+msgstr ""
+"Yeni bildirimler burada ve siteyi kullanırken açılır bildirim olarak "
+"görünür."
+
+#: study/templates/study/notifications.html:7
+msgid "Mark all as read"
+msgstr "Tümünü okundu yap"
+
+#: study/templates/study/notifications.html:8
+msgid "Delete all read notifications?"
+msgstr "Okunmuş tüm bildirimler silinsin mi?"
+
+#: study/templates/study/notifications.html:8
+msgid "Clear read"
+msgstr "Okunanları temizle"
+
+#: study/templates/study/notifications.html:13
+#: study/templates/study/requests.html:8
+msgid "Waiting for your answer"
+msgstr "Yanıtını bekleyenler"
+
+#: study/templates/study/notifications.html:17
+#: study/templates/study/requests.html:12
+msgid "wants to study with you"
+msgstr "seninle çalışmak istiyor"
+
+#: study/templates/study/notifications.html:19
+msgid "Accept"
+msgstr "Kabul et"
+
+#: study/templates/study/notifications.html:20
+#: study/templates/study/requests.html:15
+msgid "Decline"
+msgstr "Reddet"
+
+#: study/templates/study/notifications.html:33
+msgid "Mark as read"
+msgstr "Okundu yap"
+
+#: study/templates/study/notifications.html:35
+msgid "You are all caught up."
+msgstr "Yeni bildirimin yok."
+
+#: study/templates/study/notifications.html:38
+msgid "Sessions in the next 2 days"
+msgstr "Önümüzdeki 2 gündeki oturumlar"
+
+#: study/templates/study/notifications.html:41
+msgid "No sessions in the next two days."
+msgstr "Önümüzdeki iki günde oturum yok."
+
+#: study/templates/study/partner_space.html:5
+#: study/templates/study/room.html:5
+msgid "Someone changed this page."
+msgstr "Bu sayfada yeni değişiklikler var."
+
+#: study/templates/study/partner_space.html:5
+#: study/templates/study/room.html:5
+msgid "Show changes"
+msgstr "Göster"
+
+#: study/templates/study/partner_space.html:7
+msgid "Partner space"
+msgstr "Partner alanı"
+
+#: study/templates/study/partner_space.html:7
+msgid "Only the two of you can see this page."
+msgstr "Bu sayfayı sadece ikiniz görebilirsiniz."
+
+#: study/templates/study/partner_space.html:10
+#, python-format
+msgid "You and %(name)s"
+msgstr "Sen ve %(name)s"
+
+#: study/templates/study/partner_space.html:14
+msgid "Shared courses:"
+msgstr "Ortak dersler:"
+
+#: study/templates/study/partner_space.html:15
+msgid "none"
+msgstr "yok"
+
+#: study/templates/study/partner_space.html:18
+msgid "Both free:"
+msgstr "İkinizin de boş olduğu saatler:"
+
+#: study/templates/study/partner_space.html:19
+msgid "No shared free hours yet. Mark your hours in your profile."
+msgstr "Henüz ortak boş saatiniz yok. Saatlerini profilinden işaretle."
+
+#: study/templates/study/partner_space.html:24
+msgid "Partner space sections"
+msgstr "Partner alanı bölümleri"
+
+#: study/templates/study/partner_space.html:25
+#: study/templates/study/room.html:22
+msgid "Chat"
+msgstr "Sohbet"
+
+#: study/templates/study/partner_space.html:27
+msgid "Study meetings"
+msgstr "Çalışma buluşmaları"
+
+#: study/templates/study/partner_space.html:28
+msgid "Shared to-dos"
+msgstr "Ortak yapılacaklar"
+
+#: study/templates/study/partner_space.html:32
+#, python-format
+msgid "No messages yet. Say hello to %(name)s!"
+msgstr "Henüz mesaj yok. %(name)s kişisine merhaba de!"
+
+#: study/templates/study/partner_space.html:43
+msgid "Upcoming meetings"
+msgstr "Yaklaşan buluşmalar"
+
+#: study/templates/study/partner_space.html:48
+msgid "Cancel this meeting?"
+msgstr "Bu buluşma iptal edilsin mi?"
+
+#: study/templates/study/partner_space.html:48
+#: study/templates/study/requests.html:39
+msgid "Cancel"
+msgstr "İptal et"
+
+#: study/templates/study/partner_space.html:49
+msgid "No meetings planned. Pick one of your shared free hours."
+msgstr "Planlanmış buluşma yok. Ortak boş saatlerinizden birini seçin."
+
+#: study/templates/study/partner_space.html:50
+msgid "Past meetings"
+msgstr "Geçmiş buluşmalar"
+
+#: study/templates/study/partner_space.html:53
+msgid "Plan a meeting"
+msgstr "Buluşma planla"
+
+#: study/templates/study/partner_space.html:54
+msgid "Plan meeting"
+msgstr "Buluşmayı planla"
+
+#: study/templates/study/partner_space.html:62
+msgid "New to-do"
+msgstr "Yeni yapılacak"
+
+#: study/templates/study/partner_space.html:63
+msgid "e.g. Solve 10 JOIN questions before Friday"
+msgstr "örn. Cumaya kadar 10 JOIN sorusu çöz"
+
+#: study/templates/study/partner_space.html:64
+msgid "Add"
+msgstr "Ekle"
+
+#: study/templates/study/partner_space.html:67
+msgid "Mark as not done"
+msgstr "Yapılmadı olarak işaretle"
+
+#: study/templates/study/partner_space.html:67
+msgid "Mark as done"
+msgstr "Yapıldı olarak işaretle"
+
+#: study/templates/study/partner_space.html:71
+msgid "Write down what the two of you want to get done."
+msgstr "İkinizin yapmak istediklerini buraya yazın."
+
+#: study/templates/study/partners.html:5
+msgid "Find study partners"
+msgstr "Çalışma partneri bul"
+
+#: study/templates/study/partners.html:6
+#, python-format
+msgid ""
+"Compatibility = shared courses (50%%) + shared free hours (30%%) + same "
+"study style (20%%). Only students who opted in and share a course with you "
+"are listed."
+msgstr ""
+"Uyum = ortak dersler (%%50) + ortak boş saatler (%%30) + aynı çalışma tarzı "
+"(%%20). Yalnızca görünür olmayı seçen ve seninle ortak dersi olan öğrenciler"
+" listelenir."
+
+#: study/templates/study/partners.html:7
+msgid "Edit my courses"
+msgstr "Derslerimi düzenle"
+
+#: study/templates/study/partners.html:14
+#, python-format
+msgid "year %(y)s"
+msgstr "%(y)s. sınıf"
+
+#: study/templates/study/partners.html:17
+#, python-format
+msgid "%(n)s shared hour"
+msgid_plural "%(n)s shared hours"
+msgstr[0] "%(n)s ortak saat"
+msgstr[1] "%(n)s ortak saat"
+
+#: study/templates/study/partners.html:19
+msgid "Send study request"
+msgstr "Çalışma isteği gönder"
+
+#: study/templates/study/partners.html:20
+msgid "Partners"
+msgstr "Partnersiniz"
+
+#: study/templates/study/partners.html:21
+msgid "Sent you a request: answer"
+msgstr "Sana istek gönderdi: yanıtla"
+
+#: study/templates/study/partners.html:22
+msgid "Request pending"
+msgstr "İstek bekliyor"
+
+#: study/templates/study/partners.html:27
+msgid "No matches yet"
+msgstr "Henüz eşleşme yok"
+
+#: study/templates/study/partners.html:27
+msgid ""
+"Choose your courses, mark some free hours and turn on “show me in partner "
+"suggestions”."
+msgstr ""
+"Derslerini seç, birkaç boş saat işaretle ve “beni partner önerilerinde "
+"göster” seçeneğini aç."
+
+#: study/templates/study/partners.html:27
+msgid "Complete my profile"
+msgstr "Profilimi tamamla"
+
+#: study/templates/study/planner.html:6
+msgid "Exams, goals, group sessions and your tasks in one place."
+msgstr "Sınavlar, hedefler, grup oturumları ve görevlerin tek yerde."
+
+#: study/templates/study/planner.html:11
+msgid "Previous month"
+msgstr "Önceki ay"
+
+#: study/templates/study/planner.html:13
+msgid "Next month"
+msgstr "Sonraki ay"
+
+#: study/templates/study/planner.html:15 study/templates/study/planner.html:70
+msgid "Exam"
+msgstr "Sınav"
+
+#: study/templates/study/planner.html:15
+msgid "Goal deadline"
+msgstr "Hedef son günü"
+
+#: study/templates/study/planner.html:15
+msgid "Group session"
+msgstr "Grup oturumu"
+
+#: study/templates/study/planner.html:15 study/templates/study/planner.html:70
+msgid "Task"
+msgstr "Görev"
+
+#: study/templates/study/planner.html:27
+msgid "Exam countdown"
+msgstr "Sınav geri sayımı"
+
+#: study/templates/study/planner.html:29
+msgid "Add exam"
+msgstr "Sınavı ekle"
+
+#: study/templates/study/planner.html:31
+msgid "done"
+msgstr "bitti"
+
+#: study/templates/study/planner.html:31
+msgid "today"
+msgstr "bugün"
+
+#: study/templates/study/planner.html:34 study/templates/study/planner.html:55
+#: study/templates/study/room.html:112 study/templates/study/room.html:155
+msgid "Edit"
+msgstr "Düzenle"
+
+#: study/templates/study/planner.html:37 study/templates/study/planner.html:58
+#: study/templates/study/room.html:114 study/templates/study/room.html:157
+msgid "Title"
+msgstr "Başlık"
+
+#: study/templates/study/planner.html:38
+msgid "Date"
+msgstr "Tarih"
+
+#: study/templates/study/planner.html:39 study/templates/study/planner.html:61
+#: study/templates/study/room.html:117 study/templates/study/room.html:160
+#: study/templates/study/room.html:209
+msgid "Save changes"
+msgstr "Değişiklikleri kaydet"
+
+#: study/templates/study/planner.html:40
+msgid "Remove this exam?"
+msgstr "Bu sınav kaldırılsın mı?"
+
+#: study/templates/study/planner.html:40 study/templates/study/planner.html:62
+#: study/templates/study/requests.html:29 study/templates/study/room.html:194
+msgid "Remove"
+msgstr "Kaldır"
+
+#: study/templates/study/planner.html:42
+msgid "Add your exam dates to see a countdown."
+msgstr "Geri sayım için sınav tarihlerini ekle."
+
+#: study/templates/study/planner.html:46
+msgid "Study goals"
+msgstr "Çalışma hedefleri"
+
+#: study/templates/study/planner.html:46
+msgid "Log study time"
+msgstr "Çalışma süresi gir"
+
+#: study/templates/study/planner.html:48
+msgid "Add goal"
+msgstr "Hedefi ekle"
+
+#: study/templates/study/planner.html:51
+msgid "Reached"
+msgstr "Ulaşıldı"
+
+#: study/templates/study/planner.html:52
+#, python-format
+msgid "%(m)s of %(t)s min — %(c)s — due %(d)s"
+msgstr "%(t)s dk hedefin %(m)s dk’sı — %(c)s — son gün %(d)s"
+
+#: study/templates/study/planner.html:59
+msgid "Target minutes"
+msgstr "Hedef dakika"
+
+#: study/templates/study/planner.html:60
+msgid "Deadline"
+msgstr "Son tarih"
+
+#: study/templates/study/planner.html:62
+msgid "Remove this goal?"
+msgstr "Bu hedef kaldırılsın mı?"
+
+#: study/templates/study/planner.html:64
+msgid "Goals turn study minutes into visible progress. Add your first one."
+msgstr ""
+"Hedefler çalışma dakikalarını görünür ilerlemeye çevirir. İlk hedefini ekle."
+
+#: study/templates/study/planner.html:68
+msgid "Agenda"
+msgstr "Ajanda"
+
+#: study/templates/study/planner.html:70
+msgid "Goal"
+msgstr "Hedef"
+
+#: study/templates/study/planner.html:71
+msgid "Nothing upcoming."
+msgstr "Yaklaşan bir şey yok."
+
+#: study/templates/study/profile.html:6
+msgid ""
+"Your courses and free hours decide who appears in your partner suggestions. "
+"Other students never see your email or exact time slots."
+msgstr ""
+"Partner önerilerinde kimlerin çıkacağını derslerin ve boş saatlerin "
+"belirler. Diğer öğrenciler e-postanı ve tam saatlerini görmez."
+
+#: study/templates/study/profile.html:11
+msgid "Weekly free hours"
+msgstr "Haftalık boş saatler"
+
+#: study/templates/study/profile.html:11
+#, python-format
+msgid "%(n)s hour selected"
+msgid_plural "%(n)s hours selected"
+msgstr[0] "%(n)s saat seçili"
+msgstr[1] "%(n)s saat seçili"
+
+#: study/templates/study/profile.html:12
+msgid "Click a cell to mark the hour as free; click again to clear it."
+msgstr ""
+"Bir saati boş olarak işaretlemek için hücreye tıkla; kaldırmak için tekrar "
+"tıkla."
+
+#: study/templates/study/profile.html:20
+msgid "Free — click to clear"
+msgstr "Boş — kaldırmak için tıkla"
+
+#: study/templates/study/profile.html:20
+msgid "Clear"
+msgstr "Kaldır"
+
+#: study/templates/study/profile.html:21
+msgid "Mark as free"
+msgstr "Boş olarak işaretle"
+
+#: study/templates/study/profile.html:30
+msgid "Study profile"
+msgstr "Çalışma profili"
+
+#: study/templates/study/profile.html:33
+msgid "Save profile"
+msgstr "Profili kaydet"
+
+#: study/templates/study/register.html:5
+msgid ""
+"Pick a study nickname as your username. Other students never see your email."
+msgstr ""
+"Kullanıcı adı olarak bir takma ad seç. Diğer öğrenciler e-postanı görmez."
+
+#: study/templates/study/register.html:8
+msgid "Create account"
+msgstr "Hesabı oluştur"
+
+#: study/templates/study/register.html:10
+msgid "Already have an account?"
+msgstr "Zaten hesabın var mı?"
+
+#: study/templates/study/requests.html:5
+msgid ""
+"Each request is answered on its own: accepting one never changes the others."
+msgstr ""
+"Her istek ayrı yanıtlanır: birini kabul etmek diğerlerini değiştirmez."
+
+#: study/templates/study/requests.html:14
+#, python-format
+msgid "Accept %(name)s"
+msgstr "%(name)s kişisini kabul et"
+
+#: study/templates/study/requests.html:17
+msgid "Nothing is waiting for you."
+msgstr "Yanıt bekleyen bir şey yok."
+
+#: study/templates/study/requests.html:26
+#, python-format
+msgid "partners since %(d)s"
+msgstr "%(d)s tarihinden beri partner"
+
+#: study/templates/study/requests.html:29
+msgid ""
+"Remove this study partner? Your shared space, messages, meetings and to-dos "
+"with them will be deleted."
+msgstr ""
+"Bu çalışma partneri kaldırılsın mı? Ortak alanınız, mesajlarınız, "
+"buluşmalarınız ve yapılacaklarınız silinecek."
+
+#: study/templates/study/requests.html:34
+msgid "Requests you sent"
+msgstr "Gönderdiğin istekler"
+
+#: study/templates/study/requests.html:38
+msgid "Waiting for answer"
+msgstr "Yanıt bekleniyor"
+
+#: study/templates/study/requests.html:40
+msgid "No open requests."
+msgstr "Açık isteğin yok."
+
+#: study/templates/study/room.html:7
+msgid "You lead this group"
+msgstr "Bu grubun liderisin"
+
+#: study/templates/study/room.html:14
+msgid "Current topic:"
+msgstr "Güncel konu:"
+
+#: study/templates/study/room.html:14
+msgid "not set"
+msgstr "belirlenmedi"
+
+#: study/templates/study/room.html:15
+msgid "change"
+msgstr "değiştir"
+
+#: study/templates/study/room.html:16
+msgid "Study topic"
+msgstr "Çalışma konusu"
+
+#: study/templates/study/room.html:16
+msgid "Save topic"
+msgstr "Konuyu kaydet"
+
+#: study/templates/study/room.html:20
+msgid "Room sections"
+msgstr "Oda bölümleri"
+
+#: study/templates/study/room.html:21
+msgid "Overview"
+msgstr "Genel bakış"
+
+#: study/templates/study/room.html:24
+msgid "Polls"
+msgstr "Oylamalar"
+
+#: study/templates/study/room.html:25
+msgid "Sessions"
+msgstr "Oturumlar"
+
+#: study/templates/study/room.html:26
+msgid "Tasks"
+msgstr "Görevler"
+
+#: study/templates/study/room.html:27
+msgid "Resources"
+msgstr "Kaynaklar"
+
+#: study/templates/study/room.html:28 study/templates/study/room.html:187
+msgid "Members"
+msgstr "Üyeler"
+
+#: study/templates/study/room.html:35
+msgid "Next session"
+msgstr "Sıradaki oturum"
+
+#: study/templates/study/room.html:35
+msgid "All sessions"
+msgstr "Tüm oturumlar"
+
+#: study/templates/study/room.html:38
+msgid "Nothing planned."
+msgstr "Planlanmış bir şey yok."
+
+#: study/templates/study/room.html:41
+msgid "My tasks here"
+msgstr "Bu gruptaki görevlerim"
+
+#: study/templates/study/room.html:41
+msgid "Task board"
+msgstr "Görev panosu"
+
+#: study/templates/study/room.html:43
+msgid "No open tasks for you in this group."
+msgstr "Bu grupta sana ait açık görev yok."
+
+#: study/templates/study/room.html:46
+msgid "Open polls"
+msgstr "Açık oylamalar"
+
+#: study/templates/study/room.html:46
+msgid "All polls"
+msgstr "Tüm oylamalar"
+
+#: study/templates/study/room.html:47
+msgid "Voted"
+msgstr "Oy verildi"
+
+#: study/templates/study/room.html:47 study/templates/study/room.html:91
+msgid "Vote"
+msgstr "Oy ver"
+
+#: study/templates/study/room.html:48
+msgid "No open polls."
+msgstr "Açık oylama yok."
+
+#: study/templates/study/room.html:51
+msgid "Latest messages"
+msgstr "Son mesajlar"
+
+#: study/templates/study/room.html:51
+msgid "Open chat"
+msgstr "Sohbete git"
+
+#: study/templates/study/room.html:53
+msgid "No messages yet. Ask your group in the chat."
+msgstr "Henüz mesaj yok. Sorunu sohbette grubuna sor."
+
+#: study/templates/study/room.html:56
+msgid "New resources"
+msgstr "Yeni kaynaklar"
+
+#: study/templates/study/room.html:56
+msgid "All resources"
+msgstr "Tüm kaynaklar"
+
+#: study/templates/study/room.html:57 study/templates/study/room.html:176
+msgid "Link"
+msgstr "Bağlantı"
+
+#: study/templates/study/room.html:58
+msgid "No resources yet."
+msgstr "Henüz kaynak yok."
+
+#: study/templates/study/room.html:65
+msgid "No messages yet. Say hello to your group!"
+msgstr "Henüz mesaj yok. Grubuna merhaba de!"
+
+#: study/templates/study/room.html:76
+msgid "Create a poll"
+msgstr "Oylama oluştur"
+
+#: study/templates/study/room.html:77
+msgid "Create poll"
+msgstr "Oylamayı oluştur"
+
+#: study/templates/study/room.html:82
+msgid "Closed"
+msgstr "Kapandı"
+
+#: study/templates/study/room.html:83
+msgid "Delete this poll and its votes?"
+msgstr "Bu oylama ve oyları silinsin mi?"
+
+#: study/templates/study/room.html:85
+#, python-format
+msgid "%(n)s vote"
+msgid_plural "%(n)s votes"
+msgstr[0] "%(n)s oy"
+msgstr[1] "%(n)s oy"
+
+#: study/templates/study/room.html:85
+msgid "closes"
+msgstr "bitiş"
+
+#: study/templates/study/room.html:94
+msgid "No polls yet. Ask your group when or what to study next."
+msgstr ""
+"Henüz oylama yok. Grubuna ne zaman ya da hangi konuyu çalışacağınızı sor."
+
+#: study/templates/study/room.html:100
+msgid "Schedule a session"
+msgstr "Oturum planla"
+
+#: study/templates/study/room.html:101
+msgid "Schedule session"
+msgstr "Oturumu planla"
+
+#: study/templates/study/room.html:108
+msgid "Happening now"
+msgstr "Şu an sürüyor"
+
+#: study/templates/study/room.html:108
+msgid "Finished"
+msgstr "Bitti"
+
+#: study/templates/study/room.html:108
+msgid "Upcoming"
+msgstr "Yaklaşıyor"
+
+#: study/templates/study/room.html:116
+msgid "End"
+msgstr "Bitiş"
+
+#: study/templates/study/room.html:118
+msgid "Delete this session with its attendance and feedback?"
+msgstr "Bu oturum, yoklama ve değerlendirmeleriyle birlikte silinsin mi?"
+
+#: study/templates/study/room.html:121
+msgid "Attendance"
+msgstr "Yoklama"
+
+#: study/templates/study/room.html:125
+msgid "Present"
+msgstr "Geldi"
+
+#: study/templates/study/room.html:126
+msgid "Absent"
+msgstr "Gelmedi"
+
+#: study/templates/study/room.html:128
+msgid "Rate this session"
+msgstr "Oturumu değerlendir"
+
+#: study/templates/study/room.html:129
+msgid "Rating (1–5)"
+msgstr "Puan (1–5)"
+
+#: study/templates/study/room.html:130
+msgid "Comment"
+msgstr "Yorum"
+
+#: study/templates/study/room.html:130
+msgid "Save feedback"
+msgstr "Değerlendirmeyi kaydet"
+
+#: study/templates/study/room.html:134
+msgid "No sessions yet."
+msgstr "Henüz oturum yok."
+
+#: study/templates/study/room.html:134
+msgid "Schedule the first one above."
+msgstr "İlkini yukarıdan planla."
+
+#: study/templates/study/room.html:140
+msgid "Assign a task"
+msgstr "Görev ata"
+
+#: study/templates/study/room.html:141
+msgid "Assign task"
+msgstr "Görevi ata"
+
+#: study/templates/study/room.html:152
+#, python-format
+msgid "Move to %(label)s"
+msgstr "Taşı: %(label)s"
+
+#: study/templates/study/room.html:158
+msgid "Assignee"
+msgstr "Sorumlu"
+
+#: study/templates/study/room.html:159
+msgid "Due date"
+msgstr "Teslim tarihi"
+
+#: study/templates/study/room.html:161
+msgid "Delete this task?"
+msgstr "Bu görev silinsin mi?"
+
+#: study/templates/study/room.html:164
+msgid "Empty"
+msgstr "Boş"
+
+#: study/templates/study/room.html:172
+msgid "Share a PDF or link"
+msgstr "PDF veya bağlantı paylaş"
+
+#: study/templates/study/room.html:173
+msgid "Share"
+msgstr "Paylaş"
+
+#: study/templates/study/room.html:178
+msgid "Delete this resource?"
+msgstr "Bu kaynak silinsin mi?"
+
+#: study/templates/study/room.html:179
+msgid "No resources yet. Share lecture notes or a useful link."
+msgstr "Henüz kaynak yok. Ders notu veya faydalı bir bağlantı paylaş."
+
+#: study/templates/study/room.html:187
+#, python-format
+msgid "%(n)s of %(c)s places"
+msgstr "%(c)s yerin %(n)s tanesi dolu"
+
+#: study/templates/study/room.html:190
+#, python-format
+msgid "joined %(d)s"
+msgstr "katılım: %(d)s"
+
+#: study/templates/study/room.html:193
+msgid "Make this member the group leader? You will become a regular member."
+msgstr "Bu üye grup lideri yapılsın mı? Sen normal üye olacaksın."
+
+#: study/templates/study/room.html:193
+msgid "Make leader"
+msgstr "Lider yap"
+
+#: study/templates/study/room.html:194
+msgid "Remove this member from the group?"
+msgstr "Bu üye gruptan çıkarılsın mı?"
+
+#: study/templates/study/room.html:196
+msgid "Leave this group?"
+msgstr "Bu gruptan ayrılmak istiyor musun?"
+
+#: study/templates/study/room.html:196
+msgid "Leave group"
+msgstr "Gruptan ayrıl"
+
+#: study/templates/study/room.html:201
+msgid "Invite a partner"
+msgstr "Partner davet et"
+
+#: study/templates/study/room.html:203
+msgid "Partner"
+msgstr "Partner"
+
+#: study/templates/study/room.html:203
+msgid "Choose a study partner"
+msgstr "Bir çalışma partneri seç"
+
+#: study/templates/study/room.html:204
+msgid "Send invitation"
+msgstr "Davet gönder"
+
+#: study/templates/study/room.html:205
+msgid "Only accepted study partners can be invited."
+msgstr "Yalnızca kabul edilmiş çalışma partnerleri davet edilebilir."
+
+#: study/templates/study/room.html:208
+msgid "Group settings"
+msgstr "Grup ayarları"
+
+#: study/templates/study/room.html:211
+msgid ""
+"Deleting the group removes its chat, polls, sessions, tasks and resources "
+"for everyone."
+msgstr ""
+"Grubu silmek; sohbeti, oylamaları, oturumları, görevleri ve kaynakları "
+"herkes için siler."
+
+#: study/templates/study/room.html:212
+msgid "Delete this group for all members? This cannot be undone."
+msgstr "Grup tüm üyeler için silinsin mi? Bu işlem geri alınamaz."
+
+#: study/templates/study/room.html:212
+msgid "Delete group"
+msgstr "Grubu sil"
+
+#: study/templates/study/statistics.html:8
+msgid "minutes in the last 7 days"
+msgstr "son 7 günde dakika"
+
+#: study/templates/study/statistics.html:9
+msgid "minutes in the last 30 days"
+msgstr "son 30 günde dakika"
+
+#: study/templates/study/statistics.html:10
+msgid "group tasks completed"
+msgstr "tamamlanan grup görevi"
+
+#: study/templates/study/statistics.html:15
+msgid "Last 14 days"
+msgstr "Son 14 gün"
+
+#: study/templates/study/statistics.html:20
+msgid "By course"
+msgstr "Derslere göre"
+
+#: study/templates/study/statistics.html:23
+msgid "No study logs yet."
+msgstr "Henüz çalışma kaydı yok."
+
+#: study/templates/study/statistics.html:23
+msgid "Start a focus block"
+msgstr "Bir odak bloğu başlat"
+
+#: study/templates/study/statistics.html:30
+#, python-format
+msgid "Earned %(d)s"
+msgstr "Kazanıldı: %(d)s"
+
+#: study/templates/study/statistics.html:35
+msgid "Recent study logs"
+msgstr "Son çalışma kayıtları"
+
+#: study/templates/study/statistics.html:38
+msgid "Delete this study log?"
+msgstr "Bu çalışma kaydı silinsin mi?"
+
+#: study/templates/study/statistics.html:39
+msgid "Your logged study time will appear here."
+msgstr "Kaydettiğin çalışma süreleri burada görünür."
+
+#: study/views.py:58
+msgid "Welcome! Add your courses and free hours to get partner suggestions."
+msgstr "Hoş geldin! Partner önerileri için derslerini ve boş saatlerini ekle."
+
+#: study/views.py:125
+msgid "Profile saved."
+msgstr "Profil kaydedildi."
+
+#: study/views.py:156
+#, python-format
+msgid "%(user)s sent you a study request."
+msgstr "%(user)s sana çalışma isteği gönderdi."
+
+#: study/views.py:157
+msgid "Request sent."
+msgstr "İstek gönderildi."
+
+#: study/views.py:169
+msgid "Request cancelled."
+msgstr "İstek iptal edildi."
+
+#: study/views.py:172
+msgid "Partner removed."
+msgstr "Partner kaldırıldı."
+
+#: study/views.py:179
+msgid "You are already study partners."
+msgstr "Zaten çalışma partnersiniz."
+
+#: study/views.py:185
+#, python-format
+msgid "You and %(user)s are now study partners."
+msgstr "%(user)s ile artık çalışma partnersiniz."
+
+#: study/views.py:186
+#, python-format
+msgid "%(user)s accepted your study request."
+msgstr "%(user)s çalışma isteğini kabul etti."
+
+#: study/views.py:186
+#, python-format
+msgid "%(user)s declined your study request."
+msgstr "%(user)s çalışma isteğini reddetti."
+
+#: study/views.py:222
+#, python-format
+msgid "%(user)s joined %(group)s."
+msgstr "%(user)s, %(group)s grubuna katıldı."
+
+#: study/views.py:224
+msgid "Group is full."
+msgstr "Grup dolu."
+
+#: study/views.py:253
+#, python-format
+msgid "Join %(group)s to open its study room."
+msgstr "Çalışma odasını açmak için %(group)s grubuna katıl."
+
+#: study/views.py:269
+#, python-format
+msgid "%(user)s invited you to join %(group)s."
+msgstr "%(user)s seni %(group)s grubuna davet etti."
+
+#: study/views.py:270
+msgid "Invitation sent."
+msgstr "Davet gönderildi."
+
+#: study/views.py:276
+msgid "Group updated."
+msgstr "Grup güncellendi."
+
+#: study/views.py:279
+#, python-format
+msgid "The group %(group)s was deleted by its leader."
+msgstr "%(group)s grubu lideri tarafından silindi."
+
+#: study/views.py:281
+msgid "Group deleted."
+msgstr "Grup silindi."
+
+#: study/views.py:285
+msgid "Make another member the leader before you leave, or delete the group."
+msgstr "Ayrılmadan önce başka bir üyeyi lider yap ya da grubu sil."
+
+#: study/views.py:288
+#, python-format
+msgid "%(user)s left %(group)s."
+msgstr "%(user)s, %(group)s grubundan ayrıldı."
+
+#: study/views.py:289
+msgid "You left the group."
+msgstr "Gruptan ayrıldın."
+
+#: study/views.py:295
+#, python-format
+msgid "You were removed from %(group)s."
+msgstr "%(group)s grubundan çıkarıldın."
+
+#: study/views.py:302
+#, python-format
+msgid "You are now the leader of %(group)s."
+msgstr "Artık %(group)s grubunun liderisin."
+
+#: study/views.py:307
+#, python-format
+msgid "New session in %(group)s: %(title)s"
+msgstr "%(group)s grubunda yeni oturum: %(title)s"
+
+#: study/views.py:311
+#, python-format
+msgid "Session updated: %(title)s"
+msgstr "Oturum güncellendi: %(title)s"
+
+#: study/views.py:334
+#, python-format
+msgid "New poll in %(group)s: %(title)s"
+msgstr "%(group)s grubunda yeni oylama: %(title)s"
+
+#: study/views.py:338
+msgid "Deadline must be in the future."
+msgstr "Son tarih ileri bir zaman olmalı."
+
+#: study/views.py:349
+msgid "Vote recorded."
+msgstr "Oyun kaydedildi."
+
+#: study/views.py:349
+msgid "You already voted."
+msgstr "Zaten oy verdin."
+
+#: study/views.py:351
+msgid "Poll is closed."
+msgstr "Oylama kapandı."
+
+#: study/views.py:356
+#, python-format
+msgid "Task assigned to you: %(title)s"
+msgstr "Sana görev atandı: %(title)s"
+
+#: study/views.py:491
+msgid "Write a message first."
+msgstr "Önce bir mesaj yaz."
+
+#: study/views.py:505
+#, python-format
+msgid "New messages in %(group)s"
+msgstr "%(group)s grubunda yeni mesajlar"
+
+#: study/views.py:517
+#, python-format
+msgid "New message from %(user)s"
+msgstr "%(user)s sana mesaj gönderdi"
+
+#: study/views.py:534
+#, python-format
+msgid "%(user)s planned a study meeting: %(title)s"
+msgstr "%(user)s bir çalışma buluşması planladı: %(title)s"
+
+#: study/views.py:599
+#, python-format
+msgid "%(user)s started a focus session in %(group)s. Join in!"
+msgstr "%(user)s, %(group)s grubunda bir odak oturumu başlattı. Katıl!"
+
+#: study/views.py:602
+#, python-format
+msgid "%(user)s started a focus session with you. Join in!"
+msgstr "%(user)s seninle bir odak oturumu başlattı. Katıl!"
+
+#: study/views.py:697
+msgid "Study time saved."
+msgstr "Çalışma süresi kaydedildi."
+
+#: study/views.py:709
+msgid "Study log deleted."
+msgstr "Çalışma kaydı silindi."
+
+msgid "Use letters only, without numbers or special characters."
+msgstr "Sadece harf kullanın; sayı ve özel karakter olmasın."
+
+msgid "This username is already taken."
+msgstr "Bu kullanıcı adı zaten alınmış."
+
+msgid "This course code already exists."
+msgstr "Bu ders kodu zaten var."
+
+msgid "You are already enrolled in this course."
+msgstr "Bu derse zaten kayıtlısın."
+
+msgid "You already added this free hour."
+msgstr "Bu boş saati zaten eklemişsin."
+
+msgid "Free hours must be between 08:00 and 21:00."
+msgstr "Boş saatler 08:00 ile 21:00 arasında olmalı."
+
+msgid "You already sent a request to this student."
+msgstr "Bu öğrenciye zaten istek gönderdin."
+
+msgid "You cannot send a request to yourself."
+msgstr "Kendine istek gönderemezsin."
+
+msgid "Group capacity must be between 2 and 30."
+msgstr "Grup kapasitesi 2 ile 30 arasında olmalı."
+
+msgid "This student is already in the group."
+msgstr "Bu öğrenci zaten grupta."
+
+msgid "The end time must be after the start time."
+msgstr "Bitiş saati başlangıçtan sonra olmalı."
+
+msgid "You already voted in this poll."
+msgstr "Bu ankete zaten oy verdin."
+
+msgid "Target minutes must be more than 0."
+msgstr "Hedef dakika 0'dan büyük olmalı."
+
+msgid "Study minutes must be between 1 and 180."
+msgstr "Çalışma süresi 1 ile 180 dakika arasında olmalı."
+
+msgid "You already rated this session."
+msgstr "Bu oturumu zaten puanladın."
+
+msgid "Rating must be between 1 and 5."
+msgstr "Puan 1 ile 5 arasında olmalı."
+
+msgid "Add a link or a PDF file, only one of them."
+msgstr "Bir link ya da bir PDF ekle, ikisinden sadece birini."
+
+msgid "Year must be between 1 and 8."
+msgstr "Sınıf 1 ile 8 arasında olmalı."
+
+msgid "This record already exists."
+msgstr "Bu kayıt zaten var."
+
+msgid "This record is linked to other records, so it cannot be saved or deleted."
+msgstr "Bu kayıt başka kayıtlara bağlı, bu yüzden kaydedilemez ya da silinemez."
+
+msgid "This value breaks a rule of the database."
+msgstr "Bu değer veritabanının bir kuralına uymuyor."
+
+msgid "A required field is empty."
+msgstr "Zorunlu bir alan boş."
+
+msgid "This record is used by other records, so it cannot be deleted."
+msgstr "Bu kayıt başka kayıtlarda kullanılıyor, bu yüzden silinemez."
+
+msgid "A value is too long or in the wrong format."
+msgstr "Bir değer çok uzun ya da yanlış biçimde."
+
+msgid "The data could not be saved. Please check it and try again."
+msgstr "Veri kaydedilemedi. Kontrol edip tekrar deneyin."
+
+msgid "Invalid option, membership or closed poll"
+msgstr "Geçersiz seçenek, üyelik ya da kapanmış anket"
+
+msgid "Goal must belong to the same user and course"
+msgstr "Hedef aynı öğrenciye ve aynı derse ait olmalı"
+
+msgid "Only group members can post messages"
+msgstr "Sadece grup üyeleri mesaj yazabilir"
+
+msgid "Only the two partners can write in a partner space"
+msgstr "Partner alanına sadece iki partner yazabilir"
