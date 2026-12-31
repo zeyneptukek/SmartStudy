@@ -74,6 +74,7 @@ Both files can be run again at any time (schema drops and recreates our tables; 
 | `study/tests.py` | Automated tests |
 | `database/01_schema_updated.sql` | DDL: 23 tables, keys, constraints, indexes, triggers, views |
 | `database/02_seed.sql` | Realistic, repeatable test data |
+| `database/gen_seed.py` | Python script that generated 02_seed.sql (fixed random seed, so it always writes the same file) |
 | `database/week2_kur.py` | Rebuilds `smartstudy_week2` (used by `HAFTA2_CALISTIR.bat`) |
 | `docs/week1/` | Week 1 deliverables: ERD, data dictionary and 3NF, wireframes and JAD log |
 
